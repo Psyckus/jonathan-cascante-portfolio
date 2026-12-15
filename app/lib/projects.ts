@@ -44,8 +44,11 @@ export function getProjectBySlug(dictionary: Dictionary, slug: ProjectSlug) {
   return getProjects(dictionary).find((project) => project.slug === slug)!;
 }
 
+export type SkillLevel = "daily" | "project" | "basic";
+
 export type Skill = {
   name: string;
+  level: SkillLevel;
   context: string;
   project: string;
   use: string;
@@ -54,70 +57,70 @@ export type Skill = {
 
 export type SkillCategoryId = "backend" | "frontend" | "datos" | "herramientas";
 export type SkillCategory = { id: SkillCategoryId; label: string; description: string; skills: Skill[] };
-type SkillDefinition = Pick<Skill, "name" | "preview">;
+type SkillDefinition = Pick<Skill, "name" | "level" | "preview">;
 
 const skillDefinitions: Array<{ id: SkillCategoryId; skills: SkillDefinition[] }> = [
   {
     id: "backend",
     skills: [
-      { name: "C#", preview: "api-transferencias" },
-      { name: ".NET 8" },
-      { name: "ASP.NET Core" },
-      { name: "ASP.NET MVC" },
-      { name: "REST APIs", preview: "ccss" },
-      { name: "PHP", preview: "ccss" },
-      { name: "Python" },
-      { name: "Java" },
-      { name: "Spring Boot" },
-      { name: "Entity Framework" },
-      { name: "Dapper" },
-      { name: "Hibernate" },
-      { name: "JWT" },
-      { name: "OAuth2", preview: "casanet" },
-      { name: "SignalR" },
-      { name: "Django", preview: "casanet" },
-      { name: "Claude API", preview: "casanet" }
+      { name: "C#", level: "project", preview: "api-transferencias" },
+      { name: ".NET 8", level: "project" },
+      { name: "ASP.NET Core", level: "project" },
+      { name: "ASP.NET MVC", level: "project" },
+      { name: "REST APIs", level: "daily", preview: "ccss" },
+      { name: "PHP", level: "project", preview: "ccss" },
+      { name: "Python", level: "daily" },
+      { name: "Java", level: "basic" },
+      { name: "Spring Boot", level: "basic" },
+      { name: "Entity Framework", level: "project" },
+      { name: "Dapper", level: "project" },
+      { name: "Hibernate", level: "basic" },
+      { name: "JWT", level: "project" },
+      { name: "OAuth2", level: "project", preview: "casanet" },
+      { name: "SignalR", level: "basic" },
+      { name: "Django", level: "daily", preview: "casanet" },
+      { name: "Claude API", level: "project", preview: "casanet" }
     ]
   },
   {
     id: "frontend",
     skills: [
-      { name: "HTML5", preview: "casanet" },
-      { name: "CSS3", preview: "casanet" },
-      { name: "JavaScript", preview: "ccss" },
-      { name: "TypeScript" },
-      { name: "React" },
-      { name: "Bootstrap" },
-      { name: "jQuery", preview: "ccss" },
-      { name: "Razor" },
-      { name: "Flutter", preview: "api-transferencias" },
-      { name: "Leaflet", preview: "casanet" }
+      { name: "HTML5", level: "daily", preview: "casanet" },
+      { name: "CSS3", level: "daily", preview: "casanet" },
+      { name: "JavaScript", level: "daily", preview: "ccss" },
+      { name: "TypeScript", level: "project" },
+      { name: "React", level: "project" },
+      { name: "Bootstrap", level: "project" },
+      { name: "jQuery", level: "project", preview: "ccss" },
+      { name: "Razor", level: "project" },
+      { name: "Flutter", level: "project", preview: "api-transferencias" },
+      { name: "Leaflet", level: "daily", preview: "casanet" }
     ]
   },
   {
     id: "datos",
     skills: [
-      { name: "SQL Server" },
-      { name: "MySQL" },
-      { name: "Oracle Database", preview: "ccss" },
-      { name: "Oracle APEX", preview: "ccss" },
-      { name: "MongoDB" },
-      { name: "Redis" },
-      { name: "PL/SQL", preview: "ccss" },
-      { name: "PostgreSQL", preview: "casanet" },
-      { name: "PostGIS", preview: "casanet" }
+      { name: "SQL Server", level: "project" },
+      { name: "MySQL", level: "project" },
+      { name: "Oracle Database", level: "project", preview: "ccss" },
+      { name: "Oracle APEX", level: "project", preview: "ccss" },
+      { name: "MongoDB", level: "basic" },
+      { name: "Redis", level: "basic" },
+      { name: "PL/SQL", level: "project", preview: "ccss" },
+      { name: "PostgreSQL", level: "daily", preview: "casanet" },
+      { name: "PostGIS", level: "daily", preview: "casanet" }
     ]
   },
   {
     id: "herramientas",
     skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "Postman" },
-      { name: "Swagger" },
-      { name: "Docker" },
-      { name: "Linux · nginx", preview: "casanet" },
-      { name: "Cloudflare", preview: "casanet" }
+      { name: "Git", level: "daily" },
+      { name: "GitHub", level: "daily" },
+      { name: "Postman", level: "project" },
+      { name: "Swagger", level: "project" },
+      { name: "Docker", level: "basic" },
+      { name: "Linux · nginx", level: "daily", preview: "casanet" },
+      { name: "Cloudflare", level: "project", preview: "casanet" }
     ]
   }
 ];

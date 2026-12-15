@@ -93,11 +93,10 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
   const { hero, academic, portfolioStats, projectsSection } = dictionary;
   const projects = getProjects(dictionary);
   const categories = getSkillCategories(dictionary);
-  const technologyCount = categories.reduce((count, category) => count + category.skills.length, 0);
   const cv = locale === "es" ? "/CV_ES.pdf" : "/CV_EN.pdf";
   const stats = [
-    { value: technologyCount, label: portfolioStats.technologies },
-    { value: projects.length, label: projectsSection.mainProjects },
+    { value: "2", label: portfolioStats.delivered },
+    { value: locale === "es" ? "4.000+" : "4,000+", label: portfolioStats.tests },
     { value: `${new Date().getFullYear() - codingSince}+`, label: portfolioStats.yearsCoding },
   ];
 
@@ -115,6 +114,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
             <h1 id="main-content" tabIndex={-1}>{hero.headlineStart} <em>{hero.headlineIdea}</em> {hero.headlineJoin} <em>{hero.headlineResult}</em></h1>
             <p className="role">{hero.role.split(" · ").map((part, index, parts) => <span key={part}>{part}{index < parts.length - 1 && <b> · </b>}</span>)}</p>
             <p className="intro">{hero.intro}</p>
+            <ul className="hero-proof" aria-label={hero.proofLabel}>{hero.proof.map((item) => <li key={item.slug}><Link href={`/${locale}/projects/${item.slug}/`} prefetch={false}><b>{item.title}</b><span>{item.detail}</span><ArrowIcon /></Link></li>)}</ul>
             <div className="hero-actions">
               <a className="button button-primary" href="#proyectos">{hero.viewProjects} <ArrowIcon /></a>
               <a className="button button-secondary" href={cv} download><DownloadIcon />{dictionary.contact.download}</a>

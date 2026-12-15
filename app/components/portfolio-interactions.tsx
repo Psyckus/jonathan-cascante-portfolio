@@ -3,7 +3,7 @@
 import { AnimatePresence, LazyMotion, m, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Dictionary, Locale } from "../i18n/config";
-import type { Skill, SkillCategory, SkillCategoryId } from "../lib/projects";
+import type { Skill, SkillCategory, SkillCategoryId, SkillLevel } from "../lib/projects";
 import { CheckIcon, CopyIcon, TechIcon, type TechType } from "./icons";
 import { LanguageSwitcher } from "./language-switcher";
 import { StatusDot } from "./status-dot";
@@ -21,11 +21,11 @@ type SkillPerspective = { choice: string; learning: string; mastery: string };
 type BeyondTheme = "gaming" | "cycling" | "nature" | "learning";
 type BeyondItem = { theme: BeyondTheme; index: string; label: string; title: string; signal: string; text: string };
 
-const heroModes: Record<TechType, { label: string; detail: string; path: string; flow: string[] }> = {
-  api: { label: "API", detail: "Controllers", path: "~/backend/controllers", flow: ["CLIENTE", "API .NET", "SERVICE", "DATA", "RESPUESTA"] },
-  db: { label: "DB", detail: "SELECT *", path: "~/backend/data", flow: ["API", "SERVICE", "DAPPER", "MYSQL", "RESULT"] },
-  service: { label: "SERVICE", detail: "GetAsync()", path: "~/backend/services", flow: ["CLIENTE", "VALIDATE", "SERVICE", "EVENT", "RESPUESTA"] },
-  deploy: { label: "DEPLOY", detail: "CI / CD", path: "~/backend/pipeline", flow: ["COMMIT", "TEST", "BUILD", "CLOUD", "HEALTH"] },
+const heroModes: Record<TechType, { label: string; detail: string; path: string }> = {
+  api: { label: "VIEWS", detail: "views.py", path: "~/casanet/propiedades" },
+  db: { label: "DB", detail: "PostGIS", path: "~/casanet/consultas" },
+  service: { label: "SERVICE", detail: "servicios.py", path: "~/casanet/servicios" },
+  deploy: { label: "DEPLOY", detail: "gunicorn", path: "~/casanet/deploy" },
 };
 
 type LiveView = { file: string; lines: string[] };
@@ -40,51 +40,27 @@ type LiveRequest = {
 
 const liveRequests: LiveRequest[] = [
   {
-    method: "GET", endpoint: "/api/projects", status: "200 OK", tone: "success", latency: 18,
+    method: "GET", endpoint: "/api/propiedades/?distrito=heredia", status: "200 OK", tone: "success", latency: 18,
     views: {
-      api: { file: "ProjectsController.cs", lines: ['[HttpGet("api/projects")]', "var data = await _service.GetAllAsync();", "return Ok(data);"] },
-      db: { file: "ProjectRepository.sql", lines: ["SELECT id, title, status", "FROM projects", "WHERE published = 1;"] },
-      service: { file: "ProjectService.cs", lines: ["var items = await repository.GetAllAsync();", "return mapper.ToDtos(items);"] },
+      api: { file: "propiedades/views.py", lines: ["def buscar(request):", "    filtros = BusquedaForm(request.GET)", "    return JsonResponse(servicio.buscar(filtros))"] },
+      db: { file: "propiedades/consultas.py", lines: ["Propiedad.objects.filter(", "    ubicacion__within=distrito.geom,", "    estado='vigente')"] },
+      service: { file: "propiedades/servicios.py", lines: ["qs = consultas.vigentes(filtros)", "return paginar(qs, por_pagina=24)"] },
     },
   },
   {
-    method: "POST", endpoint: "/api/login", status: "401 Unauthorized", tone: "warning", latency: 22,
+    method: "POST", endpoint: "/cuentas/ingresar/", status: "401 Unauthorized", tone: "warning", latency: 22,
     views: {
-      api: { file: "AuthController.cs", lines: ['[HttpPost("api/login")]', "var token = await _auth.SignInAsync(request);", "return Unauthorized();"] },
-      db: { file: "UserRepository.sql", lines: ["SELECT id, password_hash", "FROM users", "WHERE email = @email;"] },
-      service: { file: "AuthService.cs", lines: ["await password.VerifyAsync(request);", "return tokenService.Create(user);"] },
+      api: { file: "cuentas/views.py", lines: ["@require_POST", "def ingresar(request):", "    return JsonResponse(error, status=401)"] },
+      db: { file: "cuentas/consultas.py", lines: ["Usuario.objects.filter(", "    email__iexact=email,", "    is_active=True).first()"] },
+      service: { file: "cuentas/servicios.py", lines: ["if not usuario.check_password(clave):", "    raise CredencialesInvalidas"] },
     },
   },
   {
-    method: "GET", endpoint: "/api/properties", status: "200 OK", tone: "success", latency: 16,
+    method: "GET", endpoint: "/api/propiedades/cercanas/", status: "200 OK", tone: "success", latency: 16,
     views: {
-      api: { file: "PropertiesController.cs", lines: ['[HttpGet("api/properties")]', "var result = await _service.SearchAsync(query);", "return Ok(result);"] },
-      db: { file: "PropertyRepository.sql", lines: ["SELECT id, price, location", "FROM properties", "WHERE active = 1;"] },
-      service: { file: "PropertyService.cs", lines: ["var data = await repository.SearchAsync(query);", "return mapper.ToPage(data);"] },
-    },
-  },
-  {
-    method: "POST", endpoint: "/api/appointments", status: "201 Created", tone: "success", latency: 24,
-    views: {
-      api: { file: "AppointmentsController.cs", lines: ['[HttpPost("api/appointments")]', "var item = await _service.CreateAsync(command);", "return CreatedAtAction(nameof(Get), item);"] },
-      db: { file: "AppointmentRepository.sql", lines: ["INSERT INTO appointments", "  (user_id, starts_at)", "VALUES (@userId, @startsAt);"] },
-      service: { file: "AppointmentService.cs", lines: ["await validator.ValidateAsync(command);", "return await repository.CreateAsync(item);"] },
-    },
-  },
-  {
-    method: "PUT", endpoint: "/api/users", status: "200 OK", tone: "success", latency: 20,
-    views: {
-      api: { file: "UsersController.cs", lines: ['[HttpPut("api/users/{id}")]', "var user = await _service.UpdateAsync(id, request);", "return Ok(user);"] },
-      db: { file: "UserRepository.sql", lines: ["UPDATE users", "SET display_name = @name", "WHERE id = @id;"] },
-      service: { file: "UserService.cs", lines: ["var user = await repository.FindAsync(id);", "return await repository.UpdateAsync(user);"] },
-    },
-  },
-  {
-    method: "DELETE", endpoint: "/api/images", status: "204 No Content", tone: "success", latency: 19,
-    views: {
-      api: { file: "ImagesController.cs", lines: ['[HttpDelete("api/images/{id}")]', "await _service.DeleteAsync(id);", "return NoContent();"] },
-      db: { file: "ImageRepository.sql", lines: ["DELETE FROM images", "WHERE id = @id", "  AND owner_id = @userId;"] },
-      service: { file: "ImageService.cs", lines: ["await storage.DeleteAsync(image.Path);", "await repository.DeleteAsync(id);"] },
+      api: { file: "propiedades/views.py", lines: ["def cercanas(request):", "    punto = Point(lng, lat, srid=4326)", "    return JsonResponse(servicio.cercanas(punto))"] },
+      db: { file: "propiedades/consultas.py", lines: ["Propiedad.objects.annotate(", "    distancia=Distance('ubicacion', punto)", ").order_by('distancia')[:12]"] },
+      service: { file: "propiedades/servicios.py", lines: ["resultados = consultas.cercanas(punto)", "return serializar(resultados)"] },
     },
   },
 ];
@@ -311,10 +287,10 @@ export function GlowSurface({ children, className = "", id }: { children: React.
 }
 
 function highlightLine(line: string) {
-  const tokens = line.split(/(public|private|readonly|async|await|return|class|const|string|var|run:|name:|jobs:|steps:|on:|SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|\[HttpGet|\[HttpPost|\[HttpPut|\[HttpDelete|\]|"[^"]*"|@\w+)/g);
+  const tokens = line.split(/\b(public|private|readonly|async|await|return|class|const|string|var|def|if|not|raise|import|from|SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE)\b|("[^"]*"|'[^']*'|@\w+)/g).filter(Boolean);
   return tokens.map((token, index) => {
-    const hot = /^(public|private|readonly|async|await|return|class|const|string|var|run:|name:|jobs:|steps:|on:|SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE|\[HttpGet|\[HttpPost|\[HttpPut|\[HttpDelete|\])$/.test(token);
-    const string = /^"|^@/.test(token);
+    const hot = /^(public|private|readonly|async|await|return|class|const|string|var|def|if|not|raise|import|from|SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|SET|DELETE)$/.test(token);
+    const string = /^"|^'|^@/.test(token);
     return <span key={`${token}-${index}`} className={hot ? "syntax-hot" : string ? "syntax-string" : ""}>{token}</span>;
   });
 }
@@ -342,7 +318,7 @@ export function HeroCode({ copy: panelCopy }: { copy: Dictionary["hero"]["panel"
   const request = liveRequests[requestIndex];
   const config = { ...heroModes[mode], flow: panelCopy.flows[mode] };
   const view = useMemo<LiveView>(() => mode === "deploy"
-    ? { file: "deploy-production.yml", lines: ["name: backend-ci", "- run: dotnet test          ✓", "- run: deploy production    ✓"] }
+    ? { file: "deploy/desplegar.sh", lines: ["git pull --ff-only", "python manage.py test         ✓", "systemctl restart gunicorn    ✓"] }
     : request.views[mode], [mode, request]);
   const snippet = useMemo(() => view.lines.join("\n"), [view]);
 
@@ -465,7 +441,7 @@ export function HeroCode({ copy: panelCopy }: { copy: Dictionary["hero"]["panel"
       style={{ rotateX, rotateY, transformPerspective: 1200 }}
     >
       <div className="architecture-particles" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-      <div className="terminal-bar"><span /><span /><span /><AnimatePresence mode="wait" initial={false}><m.code key={config.path} initial={reduced ? false : { opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -3 }} transition={{ duration: .25 }}>{config.path}</m.code></AnimatePresence><small>.NET 8 · {panelCopy.online}</small></div>
+      <div className="terminal-bar"><span /><span /><span /><AnimatePresence mode="wait" initial={false}><m.code key={config.path} initial={reduced ? false : { opacity: 0, y: 3 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0, y: -3 }} transition={{ duration: .25 }}>{config.path}</m.code></AnimatePresence><small>Django 6 · {panelCopy.online}</small></div>
       <div className="architecture-body">
         <aside role="tablist" aria-label={panelCopy.layers}>
           {(Object.keys(heroModes) as TechType[]).map((key) => (
@@ -520,11 +496,12 @@ export function HeroCode({ copy: panelCopy }: { copy: Dictionary["hero"]["panel"
 }
 
 type SkillFilter = "all" | SkillCategoryId;
+const levelOrder: Record<SkillLevel, number> = { daily: 0, project: 1, basic: 2 };
 let lastSkillSelection: { name: string; filter: SkillFilter; query: string } | undefined;
 
 export function SkillsExplorer({ copy, locale, skillCategories }: { copy: Dictionary["skillsSection"]; locale: Locale; skillCategories: SkillCategory[] }) {
   const skills = useMemo(() => skillCategories.flatMap((category) => category.skills), [skillCategories]);
-  const [selectedName, setSelectedName] = useState(lastSkillSelection?.name ?? skills[0].name);
+  const [selectedName, setSelectedName] = useState(lastSkillSelection?.name ?? (skills.find((skill) => skill.name === "Django") ?? skills[0]).name);
   const [filter, setFilter] = useState<SkillFilter>(lastSkillSelection?.filter ?? "all");
   const [query, setQuery] = useState(lastSkillSelection?.query ?? "");
   useEffect(() => { lastSkillSelection = { name: selectedName, filter, query }; }, [selectedName, filter, query]);
@@ -574,7 +551,7 @@ export function SkillsExplorer({ copy, locale, skillCategories }: { copy: Dictio
   return (
     <div className="skills-explorer">
       <div className="skills-toolbar">
-        <div className="skills-total"><strong>{skills.length}</strong><span>{copy.used}</span><small>{copy.hint}</small></div>
+        <div className="skills-total"><strong>{skills.length}</strong><span>{copy.used}</span><small>{copy.hint}</small><ul className="skill-level-legend" aria-label={copy.levelsLabel}>{(Object.keys(levelOrder) as SkillLevel[]).map((level) => <li data-level={level} key={level}><i aria-hidden="true" />{copy.levels[level]}</li>)}</ul></div>
         <div className="skill-filters" role="tablist" aria-label={copy.filterLabel}>
           {filterOptions.map((option, index) => <button type="button" role="tab" aria-selected={filter === option.id} className={filter === option.id ? "active" : ""} onClick={() => changeFilter(option.id)} onKeyDown={(event) => handleFilterKeyDown(event, index)} key={option.id}>{option.label}</button>)}
         </div>
@@ -596,7 +573,7 @@ export function SkillsExplorer({ copy, locale, skillCategories }: { copy: Dictio
                 <section className="skill-category" data-category={category.id} key={category.id}>
                   <div className="skill-category-heading"><span>{String(categoryIndex + 1).padStart(2, "0")}</span><i><TechIcon type={categoryIcons[category.id]} /></i><div><h3>{category.label}</h3><p>{category.description}</p></div><small>{skillCategories[categoryIndex].skills.length} {copy.technologyCount}</small></div>
                   <div className="skill-selector" role="listbox" aria-label={category.label}>
-                    {category.skills.map((skill) => <button type="button" role="option" aria-selected={selected.name === skill.name} className={selected.name === skill.name ? "selected" : ""} onMouseEnter={() => setSelectedName(skill.name)} onFocus={() => setSelectedName(skill.name)} onClick={() => setSelectedName(skill.name)} key={skill.name}>{skill.name}<span className="skill-active-indicator"><i /></span></button>)}
+                    {[...category.skills].sort((a, b) => levelOrder[a.level] - levelOrder[b.level]).map((skill) => <button type="button" role="option" aria-selected={selected.name === skill.name} data-level={skill.level} title={copy.levels[skill.level]} className={selected.name === skill.name ? "selected" : ""} onMouseEnter={() => setSelectedName(skill.name)} onFocus={() => setSelectedName(skill.name)} onClick={() => setSelectedName(skill.name)} key={skill.name}>{skill.name}<span className="skill-active-indicator"><i /></span></button>)}
                   </div>
                 </section>
               );
@@ -609,7 +586,7 @@ export function SkillsExplorer({ copy, locale, skillCategories }: { copy: Dictio
         <AnimatePresence mode="wait" initial={false}>
           <m.div className="skill-detail-copy" key={selected.name} initial={reduced ? { opacity: 0 } : { opacity: 0, x: -7 }} animate={{ opacity: 1, x: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, x: 5 }} transition={{ duration: .25 }}>
             <p className="section-kicker">{copy.selected}</p><h3>{selected.name}</h3>
-            <dl><div><dt>{copy.fields.where}</dt><dd>{selected.context}</dd></div><div><dt>{copy.fields.project}</dt><dd>{selected.project}</dd></div><div><dt>{copy.fields.problem}</dt><dd>{selected.use}</dd></div><div><dt>{copy.fields.why}</dt><dd>{perspective.choice}</dd></div><div><dt>{copy.fields.learned}</dt><dd>{perspective.learning}</dd></div><div><dt>{copy.fields.level}</dt><dd><span className="mastery-indicator"><i /><i /><i /><i /></span>{perspective.mastery}</dd></div></dl>
+            <dl><div><dt>{copy.fields.where}</dt><dd>{selected.context}</dd></div><div><dt>{copy.fields.project}</dt><dd>{selected.project}</dd></div><div><dt>{copy.fields.problem}</dt><dd>{selected.use}</dd></div><div><dt>{copy.fields.why}</dt><dd>{perspective.choice}</dd></div><div><dt>{copy.fields.learned}</dt><dd>{perspective.learning}</dd></div><div><dt>{copy.fields.level}</dt><dd><span className="mastery-indicator" data-level={selected.level}><i /><i /><i /><i /></span>{copy.levels[selected.level]} · {perspective.mastery}</dd></div></dl>
           </m.div>
         </AnimatePresence>
         <AnimatePresence mode="wait" initial={false}>
@@ -628,6 +605,8 @@ function SkillContextPreview({ skill, copy }: { skill: Skill; copy: Dictionary["
     TypeScript: [["interface", "ProjectCardProps { project: Project }"], ["type", "type Status = 'draft' | 'published';"], ["validate", "const card: ProjectCardProps = props;"], [copy.result, copy.safeProps]],
     JavaScript: [["event", "button.addEventListener('click', load);"], ["request", "const data = await fetch('/api/projects');"], ["update", "view.replaceChildren(render(data));"], [copy.result, copy.interfaceUpdated]],
     "C#": [["controller", "[HttpGet(\"api/projects\")]"], ["service", "await service.GetAllAsync();"], ["response", "return Ok(projects);"], ["status", "200 OK"]],
+    Django: [["model", "class Propiedad(models.Model)"], ["query", "Propiedad.objects.filter(estado='vigente')"], ["view", "return render(request, 'ficha.html', ctx)"], ["status", "200 OK"]],
+    PostGIS: [["field", "ubicacion = PointField(srid=4326)"], ["query", "filter(ubicacion__within=distrito.geom)"], ["order", "annotate(distancia=Distance('ubicacion', punto))"], [copy.status, copy.queryComplete]],
     Dapper: [["query", "SELECT id, title FROM projects"], ["map", "QueryAsync<Project>(sql);"], [copy.result, copy.typedEntities], [copy.status, copy.mappingComplete]],
     Redis: [["cache", "GET session:user:1048"], [copy.result, "CACHE HIT"], ["ttl", copy.expires], ["latency", copy.response]],
     MongoDB: [["collection", "db.properties.find({ active: true })"], ["document", "{ title, price, location }"], [copy.result, copy.documents], [copy.status, copy.queryComplete]],

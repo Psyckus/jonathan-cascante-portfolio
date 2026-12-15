@@ -22,6 +22,7 @@
     "headlineResult": "end to end.",
     "role": "Frontend · Backend · Databases",
     "intro": "I integrate systems, automate workflows, and connect user interfaces to services and databases.",
+    "proofLabel": "Verifiable work", "proof": [{ "slug": "casanet", "title": "Casa Net", "detail": "Production platform · 200+ properties" }, { "slug": "ccss", "title": "SITE · CCSS", "detail": "Institutional system · 5 modules" }],
     "viewProjects": "View projects",
     "contactMe": "Contact me",
     "skillsLabel": "Main technologies",
@@ -50,10 +51,10 @@
       "changed": "changed",
       "running": "executing",
       "flows": {
-        "api": ["CLIENT", ".NET API", "SERVICE", "DATA", "RESPONSE"],
-        "db": ["API", "SERVICE", "DAPPER", "MYSQL", "RESULT"],
-        "service": ["CLIENT", "VALIDATE", "SERVICE", "EVENT", "RESPONSE"],
-        "deploy": ["COMMIT", "TEST", "BUILD", "CLOUD", "HEALTH"]
+        "api": ["CLIENT", "NGINX", "DJANGO", "POSTGIS", "RESPONSE"],
+        "db": ["VIEW", "SERVICE", "ORM", "POSTGIS", "RESULT"],
+        "service": ["CLIENT", "VALIDATE", "SERVICE", "TASK", "RESPONSE"],
+        "deploy": ["COMMIT", "TESTS", "PULL", "GUNICORN", "HEALTH"]
       }
     }
   },
@@ -72,7 +73,7 @@
     "privateDemo": "Private demo",
     "privateDemoLabel": "Private demo"
   },
-  "portfolioStats": { "aria": "Professional summary", "technologies": "Technologies", "yearsCoding": "Years coding" },
+  "portfolioStats": { "aria": "Professional summary", "delivered": "Real systems delivered", "tests": "Automated tests", "yearsCoding": "Years coding" },
   "skillsSection": {
     "kicker": "Capabilities",
     "title": "From the database to the interface.",
@@ -81,6 +82,7 @@
     "hint": "Select a technology to see how I apply it within a real solution.",
     "filterLabel": "Filter technologies by category",
     "filters": { "all": "All", "backend": "Backend", "frontend": "Frontend", "datos": "Data", "herramientas": "Tools" },
+    "levelsLabel": "Proficiency levels", "levels": { "daily": "Daily use", "project": "Project experience", "basic": "Basic knowledge" },
     "search": "Search technology",
     "catalogLabel": "Technologies grouped by category",
     "technologyCount": "technologies",
@@ -89,21 +91,21 @@
     "fields": { "where": "Where I used it", "project": "Project", "problem": "What problem it solved", "why": "Why I chose it", "learned": "What I learned", "level": "Approximate level" },
     "preview": { "aria": "Usage context for", "realUse": "real use", "purpose": "software that creates value", "technology": "technology", "context": "context", "project": "project", "result": "result", "status": "status", "interfaceFlow": "state → component → interface", "safeProps": "safe props · predictable UI", "interfaceUpdated": "interface updated", "typedEntities": "rows → typed entities", "mappingComplete": "mapping complete", "expires": "expires in 18m", "response": "2 ms response", "documents": "12 documents", "queryComplete": "query complete", "transactionCommitted": "transaction committed" },
     "perspectives": {
-      "backend": { "choice": "For its control over the flow, strong typing, and ease of separating responsibilities.", "learning": "Design clear contracts, isolate business rules, and treat errors as part of the product.", "mastery": "Intermediate · practical application" },
-      "frontend": { "choice": "Because it made it possible to build a clear interface without hiding the system's real behavior.", "learning": "Design predictable states, reusable components, and responsive experiences.", "mastery": "Intermediate · practical application" },
-      "datos": { "choice": "Because it fit the information model, queries, and performance needs of the project.", "learning": "Model with integrity, traceability, and the cost of each query in mind.", "mastery": "Intermediate · practical application" },
-      "herramientas": { "choice": "Because it reduced friction in testing, collaboration, documentation, or deployment.", "learning": "Automate repeatable tasks and maintain a verifiable delivery flow.", "mastery": "Regularly used in my workflow" }
+      "backend": { "choice": "For its control over the flow, strong typing, and ease of separating responsibilities.", "learning": "Design clear contracts, isolate business rules, and treat errors as part of the product.", "mastery": "Practical application" },
+      "frontend": { "choice": "Because it made it possible to build a clear interface without hiding the system's real behavior.", "learning": "Design predictable states, reusable components, and responsive experiences.", "mastery": "Practical application" },
+      "datos": { "choice": "Because it fit the information model, queries, and performance needs of the project.", "learning": "Model with integrity, traceability, and the cost of each query in mind.", "mastery": "Practical application" },
+      "herramientas": { "choice": "Because it reduced friction in testing, collaboration, documentation, or deployment.", "learning": "Automate repeatable tasks and maintain a verifiable delivery flow.", "mastery": "Workflow" }
     },
     "overrides": {
-      "Dapper": { "choice": "Because I needed explicit SQL queries, lightweight mapping, and control over performance.", "learning": "Optimize queries without mixing data access with business rules.", "mastery": "Intermediate · .NET projects" },
-      "Redis": { "choice": "To support sessions and cache without increasing repeated database access.", "learning": "Design expiration, renewal, and fallbacks for distributed state.", "mastery": "Intermediate · .NET projects" },
-      "SignalR": { "choice": "To deliver real-time updates with a natural integration into .NET.", "learning": "Model small events and keep the user experience synchronized.", "mastery": "Intermediate · .NET projects" },
+      "Dapper": { "choice": "Because I needed explicit SQL queries, lightweight mapping, and control over performance.", "learning": "Optimize queries without mixing data access with business rules.", "mastery": ".NET projects" },
+      "Redis": { "choice": "To support sessions and cache without increasing repeated database access.", "learning": "Design expiration, renewal, and fallbacks for distributed state.", "mastery": ".NET projects" },
+      "SignalR": { "choice": "To deliver real-time updates with a natural integration into .NET.", "learning": "Model small events and keep the user experience synchronized.", "mastery": ".NET projects" },
       "ASP.NET Core": { "choice": "For its modular architecture, integrated security, and ecosystem for maintainable applications.", "learning": "Separate controllers, services, repositories, and middleware with clear responsibilities.", "mastery": "Intermediate · multiple projects" },
       "React": { "choice": "To build interaction through reusable components and predictable state.", "learning": "Compose interfaces without coupling presentation to data.", "mastery": "Intermediate · professional portfolio" },
       "TypeScript": { "choice": "To catch errors before runtime and maintain clear contracts between components.", "learning": "Model data and interface states with useful, non-decorative types.", "mastery": "Intermediate · professional portfolio" },
       "JWT": { "choice": "To protect APIs with decoupled authentication and verifiable contracts.", "learning": "Separate identity, authorization, and credential lifetime.", "mastery": "Intermediate · authentication APIs" },
-      "Django": { "choice": "For its built-in ORM, migrations, admin, and internationalization: they let a small team ship many modules.", "learning": "Organize a monolith into domain apps with clear boundaries and per-module tests.", "mastery": "Daily use · Casa Net in production" },
-      "PostGIS": { "choice": "Because location search needed real spatial queries, not loose coordinates.", "learning": "Model geography and spatial queries without sacrificing performance.", "mastery": "Intermediate · Casa Net in production" }
+      "Django": { "choice": "For its built-in ORM, migrations, admin, and internationalization: they let a small team ship many modules.", "learning": "Organize a monolith into domain apps with clear boundaries and per-module tests.", "mastery": "Casa Net in production" },
+      "PostGIS": { "choice": "Because location search needed real spatial queries, not loose coordinates.", "learning": "Model geography and spatial queries without sacrificing performance.", "mastery": "Casa Net in production" }
     }
   },
   "learning": {
