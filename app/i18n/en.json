@@ -73,7 +73,7 @@
     "privateDemo": "Private demo",
     "privateDemoLabel": "Private demo"
   },
-  "portfolioStats": { "aria": "Professional summary", "delivered": "Real systems delivered", "tests": "Automated tests", "yearsCoding": "Years coding" },
+  "portfolioStats": { "aria": "Professional summary", "delivered": "Real systems delivered", "tests": "Automated tests", "inProduction": "Platform in production" },
   "skillsSection": {
     "kicker": "Capabilities",
     "title": "From the database to the interface.",

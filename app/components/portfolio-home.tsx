@@ -11,7 +11,6 @@ import { ViewportEffects } from "./viewport-effects";
 const email = "jonathan.cz141998@gmail.com";
 const heroTechnologies = ["Python / Django", "PostgreSQL / PostGIS", "C# / .NET", "JavaScript / TypeScript", "REST APIs", "Linux · nginx"];
 // Primer año de formación en programación (Diplomado en TI, 2021).
-const codingSince = 2021;
 
 function ProjectCard({ project, locale, copy, preview }: { project: Project; locale: Locale; copy: Dictionary["projectsSection"]; preview: Dictionary["projectPreviews"] }) {
   const href = `/${locale}/projects/${project.slug}/`;
@@ -97,7 +96,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
   const stats = [
     { value: "2", label: portfolioStats.delivered },
     { value: locale === "es" ? "4.000+" : "4,000+", label: portfolioStats.tests },
-    { value: `${new Date().getFullYear() - codingSince}+`, label: portfolioStats.yearsCoding },
+    { value: "1", label: portfolioStats.inProduction },
   ];
 
   return (

@@ -73,7 +73,7 @@
     "privateDemo": "Demo privada",
     "privateDemoLabel": "Demo privada"
   },
-  "portfolioStats": { "aria": "Resumen profesional", "delivered": "Sistemas reales entregados", "tests": "Pruebas automatizadas", "yearsCoding": "Años programando" },
+  "portfolioStats": { "aria": "Resumen profesional", "delivered": "Sistemas reales entregados", "tests": "Pruebas automatizadas", "inProduction": "Plataforma en producción" },
   "skillsSection": {
     "kicker": "Capacidades",
     "title": "De la base de datos a la interfaz.",
