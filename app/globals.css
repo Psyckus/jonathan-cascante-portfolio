@@ -800,6 +800,21 @@ h1 em { color: var(--orange); font-style: normal; }
 .case-overview h2 { font-size: 34px; }
 .case-overview p:last-child { margin: 18px 0 0; color: var(--muted); font-size: 14px; line-height: 1.72; }
 .architecture-case-section { border-top: 1px solid rgba(148, 163, 184, .14); scroll-margin-top: 90px; }
+.case-showcase { padding-bottom: 40px; }
+.case-frame { display: block; overflow: hidden; border: 1px solid #2f3e53; border-radius: 12px; background: #0b111d; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.case-frame img, .case-frame video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.case-frame video { aspect-ratio: 16 / 9; background: #0b111d; }
+.case-frame-bar { height: 30px; padding: 0 14px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #1f2a3b; background: #0f1828; }
+.case-frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #2d3a4f; }
+.case-frame-bar i:first-child { background: var(--orange); }
+.case-video { margin: 44px 0 0; }
+.case-showcase figcaption { margin-top: 12px; color: #9aa7b8; font-size: 13.5px; line-height: 1.5; }
+.case-gallery { margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.case-gallery figure { margin: 0; }
+.case-gallery li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.case-gallery a.case-frame { transition: transform .25s ease, border-color .25s ease; }
+.case-gallery a.case-frame:hover, .case-gallery a.case-frame:focus-visible { transform: translate3d(0, -3px, 0); border-color: rgba(255, 106, 10, .55); }
+@media (max-width: 720px) { .case-gallery { grid-template-columns: 1fr; gap: 22px; } }
 .case-section-heading { max-width: 850px; }
 .case-section-heading > p:last-child { margin: 24px 0 0; max-width: 780px; color: var(--muted); font-size: 16px; line-height: 1.75; }
 .case-architecture { margin-top: 60px; padding: 50px; border: 1px solid var(--border); border-radius: 16px; background: #090f19; position: relative; overflow: hidden; }

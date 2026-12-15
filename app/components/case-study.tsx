@@ -60,6 +60,33 @@ export function CaseStudy({ locale, projectSlug }: { locale: Locale; projectSlug
         </section>
       )}
 
+      {(project.video || project.gallery) && (
+        <section className="case-section case-showcase" aria-labelledby="case-showcase-title">
+          <CaseReveal className="case-section-heading"><p className="section-kicker">{copy.showcase}</p><h2 id="case-showcase-title">{copy.showcaseTitle}</h2><p>{copy.showcaseNote}</p></CaseReveal>
+          {project.video && (
+            <figure className="case-video" data-reveal>
+              <div className="case-frame"><span className="case-frame-bar" aria-hidden="true"><i /><i /><i /></span><video src={project.video.src} poster={project.video.poster} width={1280} height={720} autoPlay muted loop playsInline controls preload="metadata" aria-label={project.video.caption} /></div>
+              <figcaption>{project.video.caption}</figcaption>
+            </figure>
+          )}
+          {project.gallery && (
+            <ul className="case-gallery">
+              {project.gallery.map((item) => (
+                <li key={item.src} data-reveal>
+                  <figure>
+                    <a className="case-frame" href={item.src} target="_blank" rel="noreferrer" aria-label={`${copy.openImage}: ${item.caption}`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- export estático sin optimizador de imágenes */}
+                      <img src={item.src} alt={item.caption} width={1440} height={900} loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>{item.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
       <section className="case-section case-overview">
         <CaseReveal><p className="section-kicker">{copy.context}</p><h2>{copy.problem}</h2><p>{project.problem}</p></CaseReveal>
         <CaseReveal><p className="section-kicker">{copy.contribution}</p><h2>{copy.participation}</h2><p>{project.participation}</p></CaseReveal>

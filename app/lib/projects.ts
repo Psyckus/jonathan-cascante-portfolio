@@ -27,6 +27,8 @@ export type Project = {
   flow: string[];
   integrations: string[];
   metrics?: { value: string; label: string }[];
+  video?: { src: string; poster: string; caption: string };
+  gallery?: { src: string; caption: string }[];
   demoUrl?: string;
 };
 
