@@ -51,6 +51,12 @@ export function CaseStudy({ locale, projectSlug }: { locale: Locale; projectSlug
         <CaseReveal className="case-preview"><ProjectPreview type={project.slug} copy={dictionary.projectPreviews} /></CaseReveal>
       </section>
 
+      {project.metrics && (
+        <section className="case-metrics" aria-label={copy.metrics} data-reveal>
+          {project.metrics.map(({ value, label }) => <span key={label}><strong>{value}</strong><small>{label}</small></span>)}
+        </section>
+      )}
+
       <section className="case-section case-overview">
         <CaseReveal><p className="section-kicker">{copy.context}</p><h2>{copy.problem}</h2><p>{project.problem}</p></CaseReveal>
         <CaseReveal><p className="section-kicker">{copy.contribution}</p><h2>{copy.participation}</h2><p>{project.participation}</p></CaseReveal>

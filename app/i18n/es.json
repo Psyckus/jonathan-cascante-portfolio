@@ -2,21 +2,20 @@
   "seo": {
     "home": {
       "title": "Jonathan Cascante | Desarrollador Full Stack",
-      "description": "Portafolio de Jonathan Cascante, desarrollador full stack en Costa Rica. Aplicaciones web, APIs REST y automatización con .NET, Python, PHP y JavaScript.",
+      "description": "Portafolio de Jonathan Cascante, desarrollador full stack en Costa Rica. Aplicaciones web, APIs REST e integraciones con C# / .NET, JavaScript y bases de datos SQL.",
       "ogTitle": "Jonathan Cascante | Ingeniería de software Full Stack",
-      "ogDescription": "Proyectos full stack que combinan interfaces web, APIs, integraciones y bases de datos. Explora mi trabajo con .NET, Python, PHP y JavaScript."
+      "ogDescription": "Proyectos full stack que combinan interfaces web, APIs, integraciones y bases de datos. Explora mi trabajo con C# / .NET, ASP.NET Core, Redis y SQL."
     },
     "projects": {
       "casanet": { "title": "Casa Net | Caso de estudio de Jonathan Cascante", "description": "Arquitectura, desafíos y resultados de Casa Net, plataforma inmobiliaria desarrollada con .NET 8." },
-      "ccss": { "title": "Gestión institucional CCSS | Jonathan Cascante", "description": "Caso de estudio sobre automatización de procesos institucionales, reglas de negocio y trazabilidad." },
+      "ccss": { "title": "SITE · Sistema de tránsito en edificios CCSS | Jonathan Cascante", "description": "Caso de estudio de SITE: Oracle APEX, PL/SQL, REST con JWT y DBLINK para centralizar visitas, bienes y parqueos con trazabilidad completa." },
       "api-transferencias": { "title": "API de transferencias | Jonathan Cascante", "description": "Caso de estudio de una aplicación Flutter conectada a una Web API en C# para transferencias." }
     }
   },
   "language": { "label": "Seleccionar idioma", "spanish": "Español", "english": "English", "es": "ES", "en": "EN" },
   "nav": { "label": "Navegación principal", "menu": "Menú", "skip": "Saltar al contenido", "projects": "Proyectos", "skills": "Habilidades", "experience": "Experiencia", "contact": "Contacto" },
-  "introMessages": ["Inicializando portafolio...", "Cargando componentes...", "Cargando proyectos...", "Cargando habilidades...", "Listo."],
   "hero": {
-    "eyebrow": "Full Stack Developer · Costa Rica",
+    "eyebrow": "Full Stack Developer · .NET · Costa Rica",
     "headlineStart": "Desarrollo",
     "headlineIdea": "aplicaciones web",
     "headlineJoin": "y APIs de",
@@ -83,7 +82,7 @@
     "data": "Datos",
     "layer": "Capa"
   },
-  "portfolioStats": { "aria": "Resumen profesional", "technologies": "Tecnologías", "publicDemos": "Demos públicas" },
+  "portfolioStats": { "aria": "Resumen profesional", "technologies": "Tecnologías", "yearsCoding": "Años programando" },
   "skillsSection": {
     "kicker": "Capacidades",
     "title": "De la base de datos a la interfaz.",
@@ -167,7 +166,7 @@
       { "date": "2023", "title": "Proyecto PHP · CCSS", "text": "Desarrollé módulos administrativos con reglas reales, trazabilidad y reportes." },
       { "date": "2023", "title": "Inicio de Ingeniería Informática", "text": "Amplié mi formación hacia análisis, arquitectura y desarrollo de soluciones." },
       { "date": "2025", "title": "Proyecto ASP.NET Core", "text": "Profundicé en C#, MVC, servicios, repositorios, seguridad e integraciones." },
-      { "date": "2026", "title": "Proyecto de graduación", "text": "Validé una solución institucional con usuarios, documentación y pruebas funcionales." },
+      { "date": "2026", "title": "Proyecto de graduación · SITE", "text": "Desarrollé en Oracle APEX un sistema institucional de 5 módulos y 107 historias de usuario, validado con usuarios y pruebas funcionales." },
       { "date": "Actualidad", "title": "Buscando oportunidades Full Stack", "text": "Busco aportar en equipos donde pueda construir software útil y seguir creciendo." }
     ]
   },
@@ -200,7 +199,7 @@
     "commands": {
       "help": ["Comandos: about · skills · projects · contact · cv · linkedin · github · hire · clear"],
       "about": ["Jonathan Cascante · Full Stack Developer", "C# / .NET · APIs REST · Aplicaciones empresariales"],
-      "projects": ["01 Casa Net", "02 Gestión institucional CCSS", "03 Transferencias interbancarias"],
+      "projects": ["01 Casa Net", "02 SITE · Tránsito en edificios CCSS", "03 Transferencias interbancarias"],
       "contact": ["Email: jonathan.cz141998@gmail.com", "Disponible para oportunidades Full Stack junior."],
       "cv": ["CV listo: /CV_ES.pdf"],
       "hire": ["Permiso concedido.", "Bienvenido a bordo. Construyamos algo útil."],
@@ -211,10 +210,10 @@
   },
   "contact": { "kicker": "Hablemos", "title": "¿Tienes una oportunidad o un proyecto en mente?", "description": "Estoy disponible para roles junior de desarrollo de software y para colaborar en productos web donde pueda aportar con C#, .NET y APIs.", "write": "Escribirme", "copy": "Copiar correo", "copied": "Correo copiado ✓", "copyFailed": "Selecciona el correo para copiarlo", "download": "Descargar CV" },
   "footer": { "designed": "Diseñado y desarrollado por Jonathan Cascante.", "location": "Costa Rica 🇨🇷" },
-  "caseStudy": { "back": "Volver a proyectos", "case": "Caso de estudio", "viewArchitecture": "Ver arquitectura", "openDemo": "Abrir demo", "privateDemo": "Demo de acceso privado", "context": "El contexto", "problem": "Problema", "direction": "La dirección", "objective": "Objetivo", "contribution": "Mi aporte", "participation": "Participación", "technicalDesign": "Diseño técnico", "architectureTitle": "Arquitectura pensada para separar responsabilidades.", "execution": "Ejecución", "challengesTitle": "Desafíos que guiaron las decisiones.", "result": "Resultado", "resultTitle": "Una solución orientada a uso real.", "learnings": "Aprendizajes", "learningsTitle": "Lo que el proyecto dejó.", "next": "Siguiente caso", "nextTitle": "Explora otra solución.", "nextProject": "Ver siguiente proyecto", "architectureFor": "Arquitectura de", "entry": "Entrada", "persistence": "Persistencia", "layer": "Capa", "connectedServices": "Servicios conectados" },
+  "caseStudy": { "back": "Volver a proyectos", "case": "Caso de estudio", "viewArchitecture": "Ver arquitectura", "openDemo": "Abrir demo", "privateDemo": "Demo de acceso privado", "context": "El contexto", "problem": "Problema", "direction": "La dirección", "objective": "Objetivo", "contribution": "Mi aporte", "participation": "Participación", "technicalDesign": "Diseño técnico", "architectureTitle": "Arquitectura pensada para separar responsabilidades.", "execution": "Ejecución", "challengesTitle": "Desafíos que guiaron las decisiones.", "result": "Resultado", "resultTitle": "Una solución orientada a uso real.", "learnings": "Aprendizajes", "learningsTitle": "Lo que el proyecto dejó.", "next": "Siguiente caso", "nextTitle": "Explora otra solución.", "nextProject": "Ver siguiente proyecto", "architectureFor": "Arquitectura de", "entry": "Entrada", "persistence": "Persistencia", "layer": "Capa", "connectedServices": "Servicios conectados", "metrics": "En cifras" },
   "projectPreviews": {
     "casanet": { "aria": "Vista representativa de Casa Net", "panel": "Panel inmobiliario", "properties": "Propiedades", "clients": "Clientes", "inquiries": "Consultas", "house": "Casa moderna", "apartment": "Apartamento" },
-    "ccss": { "aria": "Vista representativa del sistema institucional CCSS", "title": "Gestión institucional", "requests": "Solicitudes", "pending": "Pendientes", "resolved": "Resueltas", "request": "Solicitud", "status": "Estado", "date": "Fecha", "pendingOne": "Pendiente", "assigned": "Asignado", "today": "Hoy", "yesterday": "Ayer" },
+    "ccss": { "aria": "Vista representativa del sistema SITE", "title": "SITE · Puesto de control", "requests": "Bitácora", "pending": "Visitas activas", "resolved": "Validación automática", "request": "Registro", "status": "Estado", "date": "Fecha", "pendingOne": "Pendiente", "assigned": "Autorizado", "today": "Hoy", "yesterday": "Ayer" },
     "transfer": { "aria": "Vista representativa de transferencias interbancarias", "secure": "Operación segura", "transfer": "Transferir", "destination": "Cuenta destino", "amount": "Monto", "confirm": "Confirmar transferencia", "validating": "validando saldo", "authorized": "autorización vigente", "registered": "201 registrada" }
   },
   "projects": [
@@ -225,10 +224,10 @@
       "result": "Una plataforma desplegada en producción con flujos completos para publicación, búsqueda, administración y comunicación inmobiliaria.", "learnings": "Profundicé en diseño por capas, observabilidad de flujos, seguridad web, optimización de consultas y decisiones de UX para productos con múltiples tipos de usuario.", "flow": ["Usuario", "ASP.NET MVC", "Servicio", "Repositorio", "MySQL"], "integrations": ["Redis", "SignalR", "SMTP", "OAuth", "Leaflet"]
     },
     {
-      "title": "Gestión institucional CCSS", "shortTitle": "CCSS", "label": "Proyecto de graduación · Caso real", "description": "Sistema institucional para automatizar procesos administrativos, aplicar reglas de negocio, mejorar la trazabilidad y facilitar el seguimiento operativo.",
-      "problem": "Procesos administrativos distribuidos entre controles manuales dificultaban la trazabilidad, la consulta de disponibilidad y el seguimiento oportuno de cada solicitud.", "objective": "Digitalizar procesos institucionales para siete edificios, centralizando solicitudes, estados, validaciones y reportes en una experiencia operativa consistente.", "participation": "Colaboré en levantamiento de requerimientos, diseño de módulos administrativos, integraciones REST, validaciones de negocio, documentación y pruebas funcionales con usuarios del proceso.", "architecture": "La solución concentra interfaz y lógica operativa en Oracle APEX, utiliza PL/SQL para reglas y procedimientos, Oracle Database para persistencia e integra componentes mediante APIs REST.",
-      "challenges": ["Traducir reglas operativas reales en validaciones consistentes.", "Mantener trazabilidad entre solicitudes, responsables y estados.", "Diseñar pantallas claras para usuarios con distintos niveles técnicos.", "Documentar y validar los flujos con evidencia funcional."],
-      "result": "Un sistema institucional orientado a reducir tareas manuales, mejorar el control operativo y facilitar el seguimiento de procesos administrativos.", "learnings": "Fortalecí la comunicación con usuarios, el análisis de requerimientos, el diseño de reglas de negocio y la importancia de validar una solución en su contexto real.", "flow": ["Funcionario", "Oracle APEX", "REST API", "PL/SQL", "Oracle DB"], "integrations": ["Reportes", "Validaciones", "Auditoría", "Dashboards"]
+      "title": "SITE · Tránsito en edificios CCSS", "shortTitle": "SITE", "label": "Proyecto de graduación · Caso real", "description": "Sistema web institucional que reemplaza una plataforma SharePoint 2016 sin soporte y centraliza el registro de visitantes, el tránsito de bienes y los permisos de parqueo en edificios de la CCSS, con validación automática de identidades y acceso por roles.",
+      "problem": "El control de visitantes, bienes y parqueos dependía de una plataforma SharePoint 2016 sin soporte, formularios físicos, hojas de Excel y autorizaciones por correo. Las herramientas no se comunicaban entre sí ni con los sistemas institucionales, lo que obligaba a digitar y validar datos a mano y dificultaba reconstruir qué pasó, cuándo y quién lo autorizó.", "objective": "Construir una solución única en Oracle APEX que se conectara con las fuentes oficiales de la institución para validar identidades automáticamente, aplicara reglas de negocio por perfil y dejara cada movimiento de personas, bienes y vehículos registrado y auditable.", "participation": "Como sustentante del proyecto, levanté requerimientos con encuestas a 12 participantes del proceso, observación directa y registro de incidencias; modelé 41 casos de uso y el modelo de datos; desarrollé los cinco módulos en 5 sprints Scrum (107 historias de usuario) e integré la autenticación institucional y las fuentes de datos de personas y funcionarios.", "architecture": "Arquitectura de tres capas sobre el ecosistema Oracle: Oracle APEX para la presentación, procesos APEX y procedimientos PL/SQL para las reglas de negocio, y Oracle Database para la persistencia y la auditoría. La autenticación y los roles se resuelven contra el sistema institucional de seguridad mediante servicios REST con tokens JWT (Bearer); los datos de funcionarios y de personas externas se consultan en tiempo real mediante DBLINK, sin duplicarlos.",
+      "challenges": ["Reemplazar una plataforma en uso sin interrumpir la operación de los puestos de control.", "Combinar dos estrategias de integración: REST con JWT para la identidad y DBLINK para consultas en tiempo real.", "Aplicar control de acceso con cinco roles, segmentado por unidad ejecutora.", "Validar identidades automáticamente sin bloquear los casos sin registro, como personas extranjeras."],
+      "result": "Los cinco módulos (administración, visitas, tránsito de bienes, parqueo e información y reportes) quedaron desarrollados y validados con pruebas funcionales y usuarios del proceso, con un dashboard operativo y bitácoras de auditoría. El proyecto deja una ruta de adopción mediante un piloto por edificios.", "learnings": "Aprendí a diseñar a partir de evidencia (encuestas, observación e incidencias reales), a integrarme con los sistemas existentes en lugar de duplicar datos y a pensar la seguridad por roles desde el modelo de datos.", "flow": ["Usuario por rol", "Oracle APEX", "Procesos APEX", "PL/SQL", "Oracle DB"], "integrations": ["REST + JWT", "DBLINK", "Roles por unidad", "Auditoría", "Dashboard"], "metrics": [{"value": "5", "label": "Módulos"}, {"value": "41", "label": "Casos de uso"}, {"value": "107", "label": "Historias de usuario"}, {"value": "5", "label": "Sprints Scrum"}]
     },
     {
       "title": "Transferencias interbancarias", "shortTitle": "API Transferencias", "label": "Aplicación móvil + API", "description": "Flujo seguro para registrar transferencias, validar fondos y autorizaciones, consultar moneda, mostrar el detalle de la operación y enviar confirmaciones por correo.",
@@ -241,11 +240,11 @@
     {
       "id": "backend", "label": "Backend", "description": "APIs, reglas de negocio, seguridad y servicios empresariales.",
       "skills": [
-        { "context": "Backend, APIs e integraciones.", "project": "Casa Net · Transferencias interbancarias · Lover2023Cuc", "use": "Lógica de negocio, servicios, validaciones y endpoints REST." },
+        { "context": "Backend, APIs e integraciones.", "project": "Casa Net · Transferencias interbancarias · Proyectos académicos", "use": "Lógica de negocio, servicios, validaciones y endpoints REST." },
         { "context": "Plataformas web empresariales.", "project": "Casa Net", "use": "Runtime principal para una aplicación MVC moderna, escalable y desplegada." },
         { "context": "Backend y aplicaciones MVC.", "project": "Casa Net · APIs en C#", "use": "Controladores, servicios, autenticación, middleware y flujos web." },
-        { "context": "Aplicaciones web por capas.", "project": "Lover2023Cuc · Proyectos académicos", "use": "Separación de responsabilidades mediante modelos, vistas y controladores." },
-        { "context": "Integración entre interfaces y servicios.", "project": "CCSS · Casa Net · Transferencias interbancarias", "use": "Contratos HTTP para consultar, validar y registrar operaciones." },
+        { "context": "Aplicaciones web por capas.", "project": "Proyectos académicos en ASP.NET MVC", "use": "Separación de responsabilidades mediante modelos, vistas y controladores." },
+        { "context": "Integración entre interfaces y servicios.", "project": "SITE · Casa Net · Transferencias interbancarias", "use": "Contratos HTTP para consultar, validar y registrar operaciones." },
         { "context": "Backend web y módulos administrativos.", "project": "Módulos de parqueo y multimedia CCSS · Laravel API", "use": "Lógica del servidor, reglas operativas, autenticación y acceso a datos." },
         { "context": "Automatización y herramientas técnicas.", "project": "Administración remota de servicios · Scripts y APIs", "use": "Automatización de procesos, control de servicios Windows/Linux y utilidades." },
         { "context": "Aplicaciones orientadas a objetos.", "project": "Sistemas Java y proyectos académicos", "use": "Modelado de dominio, lógica empresarial y construcción de servicios." },
@@ -253,7 +252,7 @@
         { "context": "Persistencia en aplicaciones .NET.", "project": "Aplicaciones ASP.NET Core", "use": "ORM para modelar entidades, relaciones y operaciones sobre bases de datos." },
         { "context": "Acceso a datos de alto control.", "project": "Casa Net", "use": "Consultas SQL explícitas, mapeo liviano y repositorios eficientes." },
         { "context": "Persistencia en aplicaciones Java.", "project": "Sistemas Java", "use": "ORM para mapear entidades y gestionar operaciones de persistencia." },
-        { "context": "Seguridad de APIs.", "project": "APIs de autenticación y proyectos web", "use": "Emisión y validación de tokens para proteger recursos y sesiones." },
+        { "context": "Seguridad de APIs.", "project": "SITE (consumo de tokens Bearer) · APIs de autenticación", "use": "Emisión y validación de tokens para proteger recursos y sesiones." },
         { "context": "Inicio de sesión e identidad externa.", "project": "Casa Net · Integración con Google", "use": "Autenticación delegada y acceso seguro mediante proveedores externos." },
         { "context": "Comunicación en tiempo real.", "project": "Casa Net", "use": "Notificaciones instantáneas y actualización de información sin recargar." }
       ]
@@ -275,13 +274,13 @@
     {
       "id": "datos", "label": "Bases de datos", "description": "Modelado, consultas, procedimientos, caché y persistencia.",
       "skills": [
-        { "context": "Persistencia en aplicaciones Microsoft.", "project": "Lover2023Cuc · Aplicaciones ASP.NET", "use": "Modelado relacional, consultas y operaciones transaccionales." },
+        { "context": "Persistencia en aplicaciones Microsoft.", "project": "Aplicaciones ASP.NET · Proyectos académicos", "use": "Modelado relacional, consultas y operaciones transaccionales." },
         { "context": "Persistencia de aplicaciones web.", "project": "Casa Net · Sistemas PHP · Laravel API", "use": "Diseño relacional, consultas, reportes y soporte de flujos empresariales." },
-        { "context": "Datos institucionales.", "project": "Proyecto de graduación CCSS", "use": "Persistencia, relaciones y soporte de procesos administrativos." },
-        { "context": "Desarrollo low-code empresarial.", "project": "Proyecto de graduación CCSS", "use": "Módulos administrativos, dashboards y flujos conectados con Oracle." },
+        { "context": "Datos institucionales.", "project": "SITE · Proyecto de graduación CCSS", "use": "Persistencia, relaciones y soporte de procesos administrativos." },
+        { "context": "Desarrollo low-code empresarial.", "project": "SITE · Proyecto de graduación CCSS", "use": "Módulos administrativos, dashboards y flujos conectados con Oracle." },
         { "context": "Persistencia documental.", "project": "Prototipo inmobiliario Next.js + Prisma", "use": "Almacenamiento flexible de propiedades con estructuras y colecciones complejas." },
         { "context": "Sesiones y caché distribuida.", "project": "Casa Net", "use": "Sesiones resilientes, renovación controlada y reducción de accesos repetitivos." },
-        { "context": "Lógica cercana a los datos.", "project": "Proyecto de graduación CCSS", "use": "Procedimientos, consultas y validaciones dentro del ecosistema Oracle." }
+        { "context": "Lógica cercana a los datos.", "project": "SITE · Proyecto de graduación CCSS", "use": "Procedimientos, consultas y validaciones dentro del ecosistema Oracle." }
       ]
     },
     {

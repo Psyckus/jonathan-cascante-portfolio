@@ -10,7 +10,7 @@ Está construido con:
 - Framer Motion
 - Tailwind CSS 4 / CSS personalizado
 
-El proyecto genera un sitio estático en la carpeta `out`, por lo que puede alojarse fuera de ChatGPT sin necesitar una base de datos ni un servidor especializado.
+El proyecto genera un sitio estático en la carpeta `out`, por lo que puede alojarse en cualquier hosting estático sin necesitar una base de datos ni un servidor especializado.
 
 ## Requisitos
 
@@ -59,6 +59,17 @@ npm start
 3. Vercel detectará Next.js automáticamente.
 4. Usa `npm run build` como comando de compilación.
 
+### AWS Amplify Hosting
+
+El repositorio incluye `amplify.yml`, que compila con Node 22 y publica la carpeta `out/`.
+
+1. En la consola de AWS Amplify: **Create new app → GitHub** y elige este repositorio y la rama `master`.
+2. Amplify detecta `amplify.yml`. Confirma que el directorio de salida sea `out`.
+3. En **Environment variables** agrega `SITE_URL` con la URL final (por ejemplo `https://main.xxxx.amplifyapp.com` o tu dominio propio). Se usa en canonical, sitemap y Open Graph.
+4. Opcional: **Custom domains** para conectar un dominio propio (Amplify emite el certificado SSL).
+
+La redirección de `/` a `/es/` o `/en/` se resuelve en el navegador, así que funciona igual en Amplify. `vercel.json` solo aplica en Vercel.
+
 ### Netlify
 
 - Build command: `npm run build`
@@ -86,7 +97,8 @@ app/
 └── page.tsx          Página principal
 
 public/
-├── Jonathan-Cascante-CV.pdf
+├── CV_ES.pdf
+├── CV_EN.pdf
 └── favicon.svg
 ```
 
@@ -96,7 +108,7 @@ public/
 - Contenido de la página principal: `app/components/portfolio-home.tsx`
 - Casos de estudio: `app/components/case-study.tsx`
 - Estilos y responsive: `app/globals.css`
-- CV descargable: `public/Jonathan-Cascante-CV.pdf`
+- CV descargables: `public/CV_ES.pdf` y `public/CV_EN.pdf`
 
 ## Consideraciones
 

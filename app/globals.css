@@ -819,6 +819,11 @@ h1 em { color: var(--orange); font-style: normal; }
 .case-preview { min-width: 0; height: 420px; padding: 18px; border: 1px solid #2f3e53; border-radius: 15px; background: rgba(12, 18, 32, .7); box-shadow: 0 32px 90px rgba(0, 0, 0, .3); }
 .case-preview .system-preview { min-height: 100%; }
 .case-section { width: min(1120px, calc(100% - 72px)); margin: auto; padding: 120px 0; }
+.case-metrics { width: min(1120px, calc(100% - 72px)); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid rgba(148, 163, 184, .14); border-radius: 12px; background: linear-gradient(120deg, rgba(13, 21, 34, .84), rgba(8, 13, 23, .74)); overflow: hidden; }
+.case-metrics > span { min-height: 104px; padding: 22px; display: grid; place-content: center; gap: 8px; border-right: 1px solid var(--border); text-align: center; }
+.case-metrics > span:last-child { border-right: 0; }
+.case-metrics strong { color: var(--paper); font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: -.055em; }
+.case-metrics small { color: #758499; font: 700 8px var(--font-geist-mono), monospace; letter-spacing: .1em; text-transform: uppercase; }
 .case-overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(148, 163, 184, .14); }
 .case-overview > div { min-height: 360px; padding: 34px; border: 1px solid var(--border); border-radius: 13px; background: rgba(12, 18, 32, .62); display: flex; flex-direction: column; }
 .case-overview > div > span { color: #56657b; font: 600 10px var(--font-geist-mono), monospace; }
@@ -901,6 +906,10 @@ h1 em { color: var(--orange); font-style: normal; }
   .case-hero { grid-template-columns: 1fr; }
   .case-preview { max-width: 760px; width: 100%; }
   .case-overview { grid-template-columns: 1fr; }
+  .case-metrics { grid-template-columns: repeat(2, 1fr); }
+  .case-metrics > span { border-bottom: 1px solid var(--border); }
+  .case-metrics > span:nth-child(2n) { border-right: 0; }
+  .case-metrics > span:nth-last-child(-n + 2) { border-bottom: 0; }
   .case-overview > div { min-height: 280px; }
   .case-main-flow { flex-wrap: wrap; gap: 10px 0; }
 }
@@ -1064,6 +1073,7 @@ h1 em { color: var(--orange); font-style: normal; }
   .case-hero h1 { font-size: clamp(52px, 15vw, 74px); }
   .case-preview { height: 330px; padding: 10px; }
   .case-section { width: min(100% - 36px, 1120px); padding: 84px 0; }
+  .case-metrics { width: min(100% - 36px, 1120px); }
   .case-overview > div { min-height: 300px; padding: 28px; }
   .case-architecture { padding: 26px 14px; }
   .case-main-flow { flex-direction: column; }

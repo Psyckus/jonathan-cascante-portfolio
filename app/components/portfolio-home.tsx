@@ -10,7 +10,9 @@ import { TechnologyMarquee } from "./technology-marquee";
 import { ViewportEffects } from "./viewport-effects";
 
 const email = "jonathan.cz141998@gmail.com";
-const heroTechnologies = ["C# / .NET", "Python / Django", "PHP", "JavaScript / TypeScript", "React", "PostgreSQL / MySQL"];
+const heroTechnologies = ["C# / .NET", "ASP.NET Core", "REST APIs", "JavaScript / TypeScript", "SQL Server / MySQL", "Redis"];
+// Primer año de formación en programación (Diplomado en TI, 2021).
+const codingSince = 2021;
 
 function ProjectCard({ project, locale, copy, preview }: { project: Project; locale: Locale; copy: Dictionary["projectsSection"]; preview: Dictionary["projectPreviews"] }) {
   const href = `/${locale}/projects/${project.slug}/`;
@@ -131,7 +133,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
   const stats = [
     { value: technologyCount, label: portfolioStats.technologies },
     { value: projects.length, label: projectsSection.mainProjects },
-    { value: projects.filter((project) => project.demoUrl).length, label: portfolioStats.publicDemos },
+    { value: `${new Date().getFullYear() - codingSince}+`, label: portfolioStats.yearsCoding },
   ];
 
   return (

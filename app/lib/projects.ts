@@ -26,12 +26,13 @@ export type Project = {
   learnings: string;
   flow: string[];
   integrations: string[];
+  metrics?: { value: string; label: string }[];
   demoUrl?: string;
 };
 
 const projectDefinitions = [
   { slug: "casanet", index: "01", technologies: ["ASP.NET Core MVC", "Dapper", "Redis", "SignalR", "MySQL"], accent: "orange", mark: "CN", demoUrl: "https://casanetcr.com" },
-  { slug: "ccss", index: "02", technologies: ["Oracle APEX", "Oracle Database", "REST APIs", "PL/SQL", "JavaScript"], accent: "blue", mark: "CCSS" },
+  { slug: "ccss", index: "02", technologies: ["Oracle APEX", "PL/SQL", "Oracle Database", "REST · JWT", "DBLINK"], accent: "blue", mark: "SITE" },
   { slug: "api-transferencias", index: "03", technologies: ["Flutter", "C#", "Web API", "SQL", "SMTP"], accent: "green", mark: "API" },
 ] as const;
 
