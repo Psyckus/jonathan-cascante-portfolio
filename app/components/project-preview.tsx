@@ -5,15 +5,10 @@ import { StatusDot } from "./status-dot";
 export function ProjectPreview({ type, copy }: { type: ProjectSlug; copy: Dictionary["projectPreviews"] }) {
   if (type === "casanet") {
     return (
-      <div className="system-preview property-preview" role="img" aria-label={copy.casanet.aria}>
-        <div className="preview-top"><i /><span>Casa Net</span><small>{copy.casanet.panel}</small></div>
-        <div className="property-layout">
-          <aside><b>CN</b><i /><i /><i /><i /></aside>
-          <div className="property-main">
-            <div className="preview-stats"><span><small>{copy.casanet.properties}</small><b>128</b></span><span><small>{copy.casanet.clients}</small><b>846</b></span><span><small>{copy.casanet.inquiries}</small><b>32</b></span></div>
-            <div className="property-cards"><article><div /><b>{copy.casanet.house}</b><small>Heredia · $185k</small></article><article><div /><b>{copy.casanet.apartment}</b><small>San José · $140k</small></article></div>
-          </div>
-        </div>
+      <div className="system-preview screenshot-preview">
+        <div className="preview-top"><i /><span>casanetcr.com</span><small>{copy.casanet.panel}</small></div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export without image optimization */}
+        <img src="/projects/casanet-home.jpg" alt={copy.casanet.aria} width={1440} height={900} loading="lazy" decoding="async" />
       </div>
     );
   }

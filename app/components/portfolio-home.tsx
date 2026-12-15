@@ -6,11 +6,10 @@ import { BeyondCode, CopyEmail, GlowSurface, Header, HeroCode, HomeEffects, Port
 import { GitHubActivity, InteractiveTerminal } from "./premium-sections";
 import { ProjectPreview } from "./project-preview";
 import { StatusDot } from "./status-dot";
-import { TechnologyMarquee } from "./technology-marquee";
 import { ViewportEffects } from "./viewport-effects";
 
 const email = "jonathan.cz141998@gmail.com";
-const heroTechnologies = ["C# / .NET", "ASP.NET Core", "REST APIs", "JavaScript / TypeScript", "SQL Server / MySQL", "Redis"];
+const heroTechnologies = ["Python / Django", "PostgreSQL / PostGIS", "C# / .NET", "JavaScript / TypeScript", "REST APIs", "Linux · nginx"];
 // Primer año de formación en programación (Diplomado en TI, 2021).
 const codingSince = 2021;
 
@@ -43,26 +42,6 @@ function ProjectCard({ project, locale, copy, preview }: { project: Project; loc
   );
 }
 
-function ArchitectureShowcase({ copy }: { copy: Dictionary["architectureShowcase"] }) {
-  const integrations = ["Redis", "SignalR", "SMTP", "OAuth"];
-  return (
-    <div className="architecture-showcase" data-reveal>
-      <div className="architecture-copy"><p className="section-kicker">{copy.kicker}</p><h3>{copy.title}</h3><p>{copy.description}</p></div>
-      <div className="system-diagram" aria-label={copy.aria}>
-        <div className="main-flow">
-          {copy.nodes.map((node, index) => (
-            <div className="diagram-step" key={node}>
-              <span>{node}<small>{index === 0 ? copy.entry : index === copy.nodes.length - 1 ? copy.data : copy.layer}</small></span>
-              {index < copy.nodes.length - 1 && <i><b /></i>}
-            </div>
-          ))}
-        </div>
-        <div className="integration-grid">{integrations.map((item) => <span key={item}>{item}</span>)}</div>
-      </div>
-    </div>
-  );
-}
-
 function LearningBlock({ copy }: { copy: Dictionary["learning"] }) {
   return (
     <div className="learning-block" data-reveal>
@@ -90,20 +69,6 @@ function EngineeringDecisions({ copy }: { copy: Dictionary["engineering"] }) {
   );
 }
 
-function WorkProcess({ copy }: { copy: Dictionary["workProcess"] }) {
-  return (
-    <section className="work-process" aria-labelledby="work-process-title" data-reveal data-animate-when-visible>
-      <div className="mini-section-heading">
-        <div><p className="section-kicker">{copy.kicker}</p><h3 id="work-process-title">{copy.title}</h3></div>
-        <p>{copy.description}</p>
-      </div>
-      <div className="work-process-track" role="list">
-        {copy.steps.map((step) => <div role="listitem" key={step.title}><span>{step.index}</span><i aria-hidden="true" /><h4>{step.title}</h4><p>{step.detail}</p></div>)}
-      </div>
-    </section>
-  );
-}
-
 function Contact({ copy, cv }: { copy: Dictionary["contact"]; cv: string }) {
   return (
     <GlowSurface className="contact-section" id="contacto">
@@ -125,7 +90,7 @@ function Contact({ copy, cv }: { copy: Dictionary["contact"]; cv: string }) {
 
 export function PortfolioHome({ locale }: { locale: Locale }) {
   const dictionary = getDictionary(locale);
-  const { hero, academic, philosophy, portfolioStats, projectsSection } = dictionary;
+  const { hero, academic, portfolioStats, projectsSection } = dictionary;
   const projects = getProjects(dictionary);
   const categories = getSkillCategories(dictionary);
   const technologyCount = categories.reduce((count, category) => count + category.skills.length, 0);
@@ -164,7 +129,6 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
         <GlowSurface className="section projects-section" id="proyectos">
           <div className="section-heading" data-reveal><div><p className="section-kicker">{projectsSection.kicker}</p><h2>{projectsSection.title}</h2></div><p>{projectsSection.description}</p></div>
           <div className="project-list">{projects.map((project) => <ProjectCard project={project} locale={locale} copy={projectsSection} preview={dictionary.projectPreviews} key={project.slug} />)}</div>
-          <ArchitectureShowcase copy={dictionary.architectureShowcase} />
         </GlowSurface>
 
         <section className="portfolio-stats" aria-label={portfolioStats.aria} data-reveal>
@@ -174,19 +138,13 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
         <section className="section profile-section" id="habilidades">
           <div className="section-heading compact" data-reveal><div><p className="section-kicker">{dictionary.skillsSection.kicker}</p><h2>{dictionary.skillsSection.title}</h2></div><p>{dictionary.skillsSection.description}</p></div>
           <SkillsExplorer copy={dictionary.skillsSection} locale={locale} skillCategories={categories} />
-          <TechnologyMarquee copy={dictionary.marquee} categories={categories} />
           <LearningBlock copy={dictionary.learning} />
           <EngineeringDecisions copy={dictionary.engineering} />
-          <WorkProcess copy={dictionary.workProcess} />
           <div className="academic" id="experiencia">
             <div className="academic-intro" data-reveal><p className="section-kicker">{academic.kicker}</p><h2>{academic.title}</h2><p>{academic.description}</p><div className="availability"><StatusDot size="md" /> {academic.availability}</div><div className="academic-badges" aria-label={academic.badgesLabel}>{academic.badges.map((badge) => <span key={badge}><b>✓</b>{badge}</span>)}</div></div>
             <Timeline journey={academic.journey} />
           </div>
           <BeyondCode copy={dictionary.beyond} />
-          <div className="philosophy-block" data-reveal>
-            <p className="section-kicker">{philosophy.kicker}</p><blockquote>{philosophy.quote}</blockquote>
-            <div className="philosophy-signals">{philosophy.signals.map((signal) => <span key={signal}><i />{signal}</span>)}</div>
-          </div>
           <GitHubActivity copy={dictionary.github} />
         </section>
 

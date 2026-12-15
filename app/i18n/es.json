@@ -2,12 +2,12 @@
   "seo": {
     "home": {
       "title": "Jonathan Cascante | Desarrollador Full Stack",
-      "description": "Portafolio de Jonathan Cascante, desarrollador full stack en Costa Rica. Aplicaciones web, APIs REST e integraciones con C# / .NET, JavaScript y bases de datos SQL.",
+      "description": "Portafolio de Jonathan Cascante, desarrollador full stack en Costa Rica. Aplicaciones web, APIs REST e integraciones con Python / Django, C# / .NET, PostgreSQL y JavaScript.",
       "ogTitle": "Jonathan Cascante | Ingeniería de software Full Stack",
-      "ogDescription": "Proyectos full stack que combinan interfaces web, APIs, integraciones y bases de datos. Explora mi trabajo con C# / .NET, ASP.NET Core, Redis y SQL."
+      "ogDescription": "Proyectos full stack que combinan interfaces web, APIs, integraciones y bases de datos. Explora mi trabajo con Python / Django, PostgreSQL / PostGIS, C# / .NET y Oracle."
     },
     "projects": {
-      "casanet": { "title": "Casa Net | Caso de estudio de Jonathan Cascante", "description": "Arquitectura, desafíos y resultados de Casa Net, plataforma inmobiliaria desarrollada con .NET 8." },
+      "casanet": { "title": "Casa Net | Caso de estudio de Jonathan Cascante", "description": "Arquitectura, desafíos y resultados de Casa Net, plataforma inmobiliaria en producción construida con Django, PostgreSQL y PostGIS." },
       "ccss": { "title": "SITE · Sistema de tránsito en edificios CCSS | Jonathan Cascante", "description": "Caso de estudio de SITE: Oracle APEX, PL/SQL, REST con JWT y DBLINK para centralizar visitas, bienes y parqueos con trazabilidad completa." },
       "api-transferencias": { "title": "API de transferencias | Jonathan Cascante", "description": "Caso de estudio de una aplicación Flutter conectada a una Web API en C# para transferencias." }
     }
@@ -15,7 +15,7 @@
   "language": { "label": "Seleccionar idioma", "spanish": "Español", "english": "English", "es": "ES", "en": "EN" },
   "nav": { "label": "Navegación principal", "menu": "Menú", "skip": "Saltar al contenido", "projects": "Proyectos", "skills": "Habilidades", "experience": "Experiencia", "contact": "Contacto" },
   "hero": {
-    "eyebrow": "Full Stack Developer · .NET · Costa Rica",
+    "eyebrow": "Full Stack Developer · Python · .NET · Costa Rica",
     "headlineStart": "Desarrollo",
     "headlineIdea": "aplicaciones web",
     "headlineJoin": "y APIs de",
@@ -72,16 +72,6 @@
     "privateDemo": "Demo privada",
     "privateDemoLabel": "Demo privada"
   },
-  "architectureShowcase": {
-    "kicker": "Arquitectura viva",
-    "title": "Una solución completa, capa por capa.",
-    "description": "El flujo muestra cómo una acción del usuario atraviesa la aplicación y activa servicios especializados sin acoplar responsabilidades.",
-    "aria": "Diagrama de arquitectura por capas",
-    "nodes": ["Usuario", "MVC", "Servicio", "Repositorio", "MySQL"],
-    "entry": "Entrada",
-    "data": "Datos",
-    "layer": "Capa"
-  },
   "portfolioStats": { "aria": "Resumen profesional", "technologies": "Tecnologías", "yearsCoding": "Años programando" },
   "skillsSection": {
     "kicker": "Capacidades",
@@ -105,16 +95,17 @@
       "herramientas": { "choice": "Porque reducía fricción en pruebas, colaboración, documentación o despliegue.", "learning": "Automatizar tareas repetibles y mantener un flujo de entrega verificable.", "mastery": "Uso habitual en el flujo de trabajo" }
     },
     "overrides": {
-      "Dapper": { "choice": "Porque necesitaba consultas SQL explícitas, mapeo liviano y control sobre el rendimiento.", "learning": "Optimizar consultas sin mezclar acceso a datos con reglas de negocio.", "mastery": "Intermedio · utilizado en Casa Net" },
-      "Redis": { "choice": "Para sostener sesiones y caché sin aumentar accesos repetitivos a la base de datos.", "learning": "Diseñar expiración, renovación y fallbacks para estados distribuidos.", "mastery": "Intermedio · utilizado en Casa Net" },
-      "SignalR": { "choice": "Para entregar actualizaciones en tiempo real con una integración natural en .NET.", "learning": "Modelar eventos pequeños y mantener sincronizada la experiencia del usuario.", "mastery": "Intermedio · utilizado en Casa Net" },
+      "Dapper": { "choice": "Porque necesitaba consultas SQL explícitas, mapeo liviano y control sobre el rendimiento.", "learning": "Optimizar consultas sin mezclar acceso a datos con reglas de negocio.", "mastery": "Intermedio · proyectos .NET" },
+      "Redis": { "choice": "Para sostener sesiones y caché sin aumentar accesos repetitivos a la base de datos.", "learning": "Diseñar expiración, renovación y fallbacks para estados distribuidos.", "mastery": "Intermedio · proyectos .NET" },
+      "SignalR": { "choice": "Para entregar actualizaciones en tiempo real con una integración natural en .NET.", "learning": "Modelar eventos pequeños y mantener sincronizada la experiencia del usuario.", "mastery": "Intermedio · proyectos .NET" },
       "ASP.NET Core": { "choice": "Por su arquitectura modular, seguridad integrada y ecosistema para aplicaciones mantenibles.", "learning": "Separar controladores, servicios, repositorios y middleware con responsabilidades claras.", "mastery": "Intermedio · múltiples proyectos" },
       "React": { "choice": "Para construir interacción mediante componentes reutilizables y estado predecible.", "learning": "Componer interfaces sin acoplar la presentación a los datos.", "mastery": "Intermedio · portafolio profesional" },
       "TypeScript": { "choice": "Para detectar errores antes de ejecutar y mantener contratos claros entre componentes.", "learning": "Modelar datos y estados de interfaz con tipos útiles, no decorativos.", "mastery": "Intermedio · portafolio profesional" },
-      "JWT": { "choice": "Para proteger APIs con autenticación desacoplada y contratos verificables.", "learning": "Separar identidad, autorización y vigencia de credenciales.", "mastery": "Intermedio · APIs de autenticación" }
+      "JWT": { "choice": "Para proteger APIs con autenticación desacoplada y contratos verificables.", "learning": "Separar identidad, autorización y vigencia de credenciales.", "mastery": "Intermedio · APIs de autenticación" },
+      "Django": { "choice": "Por su ORM, migraciones, panel de administración e internacionalización integrados: permiten entregar muchos módulos con un equipo pequeño.", "learning": "Organizar un monolito en apps de dominio con límites claros y pruebas por módulo.", "mastery": "Uso diario · Casa Net en producción" },
+      "PostGIS": { "choice": "Porque las búsquedas por ubicación necesitaban consultas espaciales reales, no coordenadas sueltas.", "learning": "Modelar geografía y consultas espaciales sin sacrificar rendimiento.", "mastery": "Intermedio · Casa Net en producción" }
     }
   },
-  "marquee": { "kicker": "Stack tecnológico", "title": "Tecnologías con las que construyo soluciones.", "description": "Un recorrido por las herramientas, lenguajes y plataformas que he utilizado en proyectos reales.", "used": "tecnologías utilizadas", "rowOne": "Backend y frontend", "rowTwo": "Bases de datos y herramientas" },
   "learning": {
     "kicker": "Evolución constante",
     "title": "Actualmente aprendiendo",
@@ -134,28 +125,15 @@
     "title": "Ingeniería detrás del código.",
     "description": "No se trata solo de conocer herramientas, sino de entender cuándo aportan valor y qué compromiso introduce cada decisión.",
     "decisions": [
-      { "technology": "Dapper", "question": "¿Por qué Dapper?", "answer": "Porque los módulos críticos necesitaban consultas SQL explícitas, rápidas y fáciles de optimizar.", "signal": "Control + rendimiento" },
-      { "technology": "Redis", "question": "¿Por qué Redis?", "answer": "Para mantener sesiones resilientes y reducir accesos repetitivos a la base de datos.", "signal": "Sesiones + caché" },
-      { "technology": "ASP.NET Core", "question": "¿Por qué ASP.NET Core?", "answer": "Por su arquitectura modular, tipado sólido y un ecosistema preparado para aplicaciones mantenibles.", "signal": "Arquitectura limpia" },
-      { "technology": "SignalR", "question": "¿Por qué SignalR?", "answer": "Para comunicar cambios en tiempo real sin obligar al usuario a recargar la interfaz.", "signal": "Tiempo real" },
-      { "technology": "JWT", "question": "¿Por qué JWT?", "answer": "Para desacoplar la autenticación y proteger contratos API de forma predecible.", "signal": "Seguridad + contratos" }
-    ]
-  },
-  "workProcess": {
-    "kicker": "Cómo trabajo",
-    "title": "Del problema a una entrega confiable.",
-    "description": "Un proceso claro reduce retrabajo, hace visibles las decisiones y mantiene el foco en el valor del producto.",
-    "steps": [
-      { "index": "01", "title": "Analizar", "detail": "Entender el problema y el contexto." },
-      { "index": "02", "title": "Diseñar", "detail": "Definir flujos, datos y responsabilidades." },
-      { "index": "03", "title": "Desarrollar", "detail": "Construir por capas y validar temprano." },
-      { "index": "04", "title": "Probar", "detail": "Cubrir reglas, errores y casos reales." },
-      { "index": "05", "title": "Documentar", "detail": "Dejar decisiones y contratos claros." },
-      { "index": "06", "title": "Entregar", "detail": "Publicar, observar y mejorar." }
+      { "technology": "Django", "question": "¿Por qué Django?", "answer": "Porque un monolito modular con ORM, migraciones, administración e i18n integrados permitía entregar muchos módulos de negocio con un equipo pequeño.", "signal": "Velocidad + orden" },
+      { "technology": "PostGIS", "question": "¿Por qué PostGIS?", "answer": "Porque la geografía de Costa Rica y las búsquedas por ubicación necesitaban consultas espaciales reales, no coordenadas sueltas en texto.", "signal": "Datos geoespaciales" },
+      { "technology": "Caché en PostgreSQL", "question": "¿Por qué no Redis?", "answer": "Porque en un único servidor la caché de Django sobre la base de datos cubre la necesidad sin otro servicio que operar, respaldar y vigilar.", "signal": "Simplicidad operativa" },
+      { "technology": "Cloudflare Tunnel", "question": "¿Por qué Cloudflare Tunnel?", "answer": "Para publicar el servidor sin abrir puertos: el túnel termina TLS y nginx solo sirve estáticos y reenvía el tráfico a gunicorn.", "signal": "Menos superficie de ataque" },
+      { "technology": "Pruebas", "question": "¿Por qué más de 4.000 pruebas?", "answer": "Porque reglas como la vigencia de publicaciones, los créditos y los permisos por rol cambian seguido; las pruebas permiten cambiarlas sin miedo.", "signal": "Cambios seguros" }
     ]
   },
   "academic": {
-    "kicker": "Experiencia académica",
+    "kicker": "Trayectoria",
     "title": "Formación aplicada a escenarios reales.",
     "description": "Mi experiencia se ha construido desarrollando soluciones completas, documentando procesos y validando resultados con usuarios reales.",
     "availability": "Disponibilidad inmediata",
@@ -167,6 +145,7 @@
       { "date": "2023", "title": "Inicio de Ingeniería Informática", "text": "Amplié mi formación hacia análisis, arquitectura y desarrollo de soluciones." },
       { "date": "2025", "title": "Proyecto ASP.NET Core", "text": "Profundicé en C#, MVC, servicios, repositorios, seguridad e integraciones." },
       { "date": "2026", "title": "Proyecto de graduación · SITE", "text": "Desarrollé en Oracle APEX un sistema institucional de 5 módulos y 107 historias de usuario, validado con usuarios y pruebas funcionales." },
+      { "date": "2026", "title": "Casa Net en producción", "text": "Plataforma inmobiliaria en Django, PostgreSQL y PostGIS, con más de 4.000 pruebas automatizadas y servidor propio." },
       { "date": "Actualidad", "title": "Buscando oportunidades Full Stack", "text": "Busco aportar en equipos donde pueda construir software útil y seguir creciendo." }
     ]
   },
@@ -184,7 +163,6 @@
     "focus": "Enfoque 98",
     "alwaysBeta": "Siempre en beta"
   },
-  "philosophy": { "kicker": "Cómo pienso el desarrollo", "quote": "“No me gusta desarrollar únicamente código. Me gusta entender el problema, diseñar una solución limpia y construir software que realmente genere valor.”", "signals": ["Apasionado por construir software", "Enfoque backend", "Aprendizaje continuo"] },
   "github": { "kicker": "GitHub público", "title": "Construcción visible, aprendizaje continuo.", "viewProfile": "Ver perfil", "fallback": "La actividad no está disponible en este momento. El perfil y los repositorios siguen accesibles directamente en GitHub.", "publicRepositories": "Repositorios públicos", "recentCommits": "Commits públicos recientes", "recentContributions": "Contribuciones recientes", "topLanguages": "Lenguajes principales", "loading": "Cargando", "latest": "Último proyecto actualizado", "consulting": "Consultando GitHub…" },
   "terminal": {
     "kicker": "Portfolio CLI",
@@ -198,7 +176,7 @@
     "tryHelp": "Prueba con “help”.",
     "commands": {
       "help": ["Comandos: about · skills · projects · contact · cv · linkedin · github · hire · clear"],
-      "about": ["Jonathan Cascante · Full Stack Developer", "C# / .NET · APIs REST · Aplicaciones empresariales"],
+      "about": ["Jonathan Cascante · Full Stack Developer", "Python / Django · C# / .NET · APIs REST"],
       "projects": ["01 Casa Net", "02 SITE · Tránsito en edificios CCSS", "03 Transferencias interbancarias"],
       "contact": ["Email: jonathan.cz141998@gmail.com", "Disponible para oportunidades Full Stack junior."],
       "cv": ["CV listo: /CV_ES.pdf"],
@@ -208,20 +186,20 @@
       "coffee": ["Preparando arquitectura limpia… ☕", "Estado: listo para programar."]
     }
   },
-  "contact": { "kicker": "Hablemos", "title": "¿Tienes una oportunidad o un proyecto en mente?", "description": "Estoy disponible para roles junior de desarrollo de software y para colaborar en productos web donde pueda aportar con C#, .NET y APIs.", "write": "Escribirme", "copy": "Copiar correo", "copied": "Correo copiado ✓", "copyFailed": "Selecciona el correo para copiarlo", "download": "Descargar CV" },
+  "contact": { "kicker": "Hablemos", "title": "¿Tienes una oportunidad o un proyecto en mente?", "description": "Estoy disponible para roles junior de desarrollo de software y para colaborar en productos web donde pueda aportar con Python / Django, C# / .NET y APIs.", "write": "Escribirme", "copy": "Copiar correo", "copied": "Correo copiado ✓", "copyFailed": "Selecciona el correo para copiarlo", "download": "Descargar CV" },
   "footer": { "designed": "Diseñado y desarrollado por Jonathan Cascante.", "location": "Costa Rica 🇨🇷" },
   "caseStudy": { "back": "Volver a proyectos", "case": "Caso de estudio", "viewArchitecture": "Ver arquitectura", "openDemo": "Abrir demo", "privateDemo": "Demo de acceso privado", "context": "El contexto", "problem": "Problema", "direction": "La dirección", "objective": "Objetivo", "contribution": "Mi aporte", "participation": "Participación", "technicalDesign": "Diseño técnico", "architectureTitle": "Arquitectura pensada para separar responsabilidades.", "execution": "Ejecución", "challengesTitle": "Desafíos que guiaron las decisiones.", "result": "Resultado", "resultTitle": "Una solución orientada a uso real.", "learnings": "Aprendizajes", "learningsTitle": "Lo que el proyecto dejó.", "next": "Siguiente caso", "nextTitle": "Explora otra solución.", "nextProject": "Ver siguiente proyecto", "architectureFor": "Arquitectura de", "entry": "Entrada", "persistence": "Persistencia", "layer": "Capa", "connectedServices": "Servicios conectados", "metrics": "En cifras" },
   "projectPreviews": {
-    "casanet": { "aria": "Vista representativa de Casa Net", "panel": "Panel inmobiliario", "properties": "Propiedades", "clients": "Clientes", "inquiries": "Consultas", "house": "Casa moderna", "apartment": "Apartamento" },
+    "casanet": { "aria": "Captura de la portada de casanetcr.com", "panel": "En producción" },
     "ccss": { "aria": "Vista representativa del sistema SITE", "title": "SITE · Puesto de control", "requests": "Bitácora", "pending": "Visitas activas", "resolved": "Validación automática", "request": "Registro", "status": "Estado", "date": "Fecha", "pendingOne": "Pendiente", "assigned": "Autorizado", "today": "Hoy", "yesterday": "Ayer" },
     "transfer": { "aria": "Vista representativa de transferencias interbancarias", "secure": "Operación segura", "transfer": "Transferir", "destination": "Cuenta destino", "amount": "Monto", "confirm": "Confirmar transferencia", "validating": "validando saldo", "authorized": "autorización vigente", "registered": "201 registrada" }
   },
   "projects": [
     {
-      "title": "Casa Net", "shortTitle": "Casa Net", "label": "Plataforma web · Proyecto personal", "description": "Ecosistema inmobiliario desarrollado con .NET 8: publicación de propiedades, mapas, carga de imágenes, autenticación, notificaciones y una experiencia administrativa completa.",
-      "problem": "Publicar, organizar y consultar propiedades suele implicar información dispersa, procesos manuales y una experiencia distinta para clientes y administradores.", "objective": "Construir una plataforma inmobiliaria integral que centralizara propiedades, clientes, ubicaciones, archivos y comunicación sin sacrificar velocidad ni claridad.", "participation": "Diseñé y desarrollé la solución end-to-end: arquitectura, modelo de datos, backend, vistas Razor, autenticación, integraciones, carga de archivos y experiencia administrativa.", "architecture": "La aplicación usa una arquitectura MVC por capas. Los controladores coordinan servicios de negocio y repositorios Dapper; MySQL persiste la información, Redis gestiona sesiones y caché, SignalR distribuye eventos en tiempo real y servicios externos cubren correo, OAuth, mapas e imágenes.",
-      "challenges": ["Mantener sesiones resilientes y rápidas con Redis.", "Procesar imágenes y archivos sin afectar la experiencia de publicación.", "Sincronizar notificaciones en tiempo real entre áreas administrativas.", "Integrar OAuth, reCAPTCHA, mapas y correo bajo un flujo coherente."],
-      "result": "Una plataforma desplegada en producción con flujos completos para publicación, búsqueda, administración y comunicación inmobiliaria.", "learnings": "Profundicé en diseño por capas, observabilidad de flujos, seguridad web, optimización de consultas y decisiones de UX para productos con múltiples tipos de usuario.", "flow": ["Usuario", "ASP.NET MVC", "Servicio", "Repositorio", "MySQL"], "integrations": ["Redis", "SignalR", "SMTP", "OAuth", "Leaflet"]
+      "title": "Casa Net", "shortTitle": "Casa Net", "label": "Plataforma inmobiliaria · En producción", "description": "Plataforma inmobiliaria bilingüe para Costa Rica construida con Django y PostgreSQL/PostGIS: publicaciones con vigencia, búsqueda por mapa, cuentas con roles, suscripciones, prospectos y documentos, en producción en casanetcr.com.",
+      "problem": "Publicar y encontrar propiedades en Costa Rica implica información dispersa, anuncios vencidos, ubicaciones imprecisas y herramientas distintas para agentes, clientes y administradores.", "objective": "Construir una plataforma que centralice propiedades, cuentas, suscripciones, prospectos y ubicaciones, con datos geográficos confiables, contenido en dos idiomas y una operación sostenible en un servidor propio.", "participation": "Diseñé y desarrollé la solución end-to-end: arquitectura, modelo de datos geográfico, backend Django, plantillas y mapas, integraciones, pruebas automatizadas y la operación en producción (despliegue, túnel seguro y respaldos verificados).", "architecture": "Monolito modular en Django 6 con más de 15 apps de dominio (cuentas, propiedades, prospectos, suscripciones, agenda, mensajería, documentos…). PostgreSQL 17 con PostGIS guarda la geografía completa de Costa Rica y resuelve las búsquedas por ubicación; Leaflet dibuja los mapas. django-allauth gestiona el acceso con Google, Pillow procesa y limpia las imágenes, ReportLab y QR generan documentos, la API de Claude traduce las publicaciones al inglés y un trabajador en segundo plano ejecuta tareas fuera de la solicitud. En producción: Cloudflare Tunnel → nginx → gunicorn → Django sobre Ubuntu, con systemd y respaldos automáticos verificados.",
+      "challenges": ["Modelar la geografía de Costa Rica y las búsquedas por ubicación con PostGIS.", "Mantener rutas, contenido y publicaciones bilingües con traducción automática.", "Calcular la vigencia de cada publicación y manejar suscripciones, créditos y modo restringido por falta de pago.", "Operar un servidor propio con despliegue reproducible, túnel seguro y respaldos que se verifican solos."],
+      "result": "Una plataforma en producción en casanetcr.com, con más de 200 propiedades publicadas y respaldada por más de 4.000 pruebas automatizadas.", "learnings": "Profundicé en modelado de dominio, datos geoespaciales, internacionalización, pruebas automatizadas a gran escala y operación de servidores Linux en producción.", "flow": ["Usuario", "Cloudflare", "nginx + gunicorn", "Django", "PostgreSQL + PostGIS"], "integrations": ["Google OAuth", "Leaflet", "API de Claude", "PDF + QR", "Respaldos"], "metrics": [{"value": "4.000+", "label": "Pruebas automatizadas"}, {"value": "200+", "label": "Propiedades publicadas"}, {"value": "494", "label": "Distritos georreferenciados"}, {"value": "2", "label": "Idiomas"}]
     },
     {
       "title": "SITE · Tránsito en edificios CCSS", "shortTitle": "SITE", "label": "Proyecto de graduación · Caso real", "description": "Sistema web institucional que reemplaza una plataforma SharePoint 2016 sin soporte y centraliza el registro de visitantes, el tránsito de bienes y los permisos de parqueo en edificios de la CCSS, con validación automática de identidades y acceso por roles.",
@@ -240,21 +218,23 @@
     {
       "id": "backend", "label": "Backend", "description": "APIs, reglas de negocio, seguridad y servicios empresariales.",
       "skills": [
-        { "context": "Backend, APIs e integraciones.", "project": "Casa Net · Transferencias interbancarias · Proyectos académicos", "use": "Lógica de negocio, servicios, validaciones y endpoints REST." },
-        { "context": "Plataformas web empresariales.", "project": "Casa Net", "use": "Runtime principal para una aplicación MVC moderna, escalable y desplegada." },
-        { "context": "Backend y aplicaciones MVC.", "project": "Casa Net · APIs en C#", "use": "Controladores, servicios, autenticación, middleware y flujos web." },
+        { "context": "Backend, APIs e integraciones.", "project": "Transferencias interbancarias · Proyecto ASP.NET Core · Proyectos académicos", "use": "Lógica de negocio, servicios, validaciones y endpoints REST." },
+        { "context": "Plataformas web empresariales.", "project": "Proyecto ASP.NET Core (2025)", "use": "Runtime principal para aplicaciones MVC modernas y mantenibles." },
+        { "context": "Backend y aplicaciones MVC.", "project": "Proyecto ASP.NET Core · APIs en C#", "use": "Controladores, servicios, autenticación, middleware y flujos web." },
         { "context": "Aplicaciones web por capas.", "project": "Proyectos académicos en ASP.NET MVC", "use": "Separación de responsabilidades mediante modelos, vistas y controladores." },
         { "context": "Integración entre interfaces y servicios.", "project": "SITE · Casa Net · Transferencias interbancarias", "use": "Contratos HTTP para consultar, validar y registrar operaciones." },
         { "context": "Backend web y módulos administrativos.", "project": "Módulos de parqueo y multimedia CCSS · Laravel API", "use": "Lógica del servidor, reglas operativas, autenticación y acceso a datos." },
-        { "context": "Automatización y herramientas técnicas.", "project": "Administración remota de servicios · Scripts y APIs", "use": "Automatización de procesos, control de servicios Windows/Linux y utilidades." },
+        { "context": "Backend web, automatización y herramientas técnicas.", "project": "Casa Net · Scripts de despliegue y respaldo", "use": "Lógica de negocio con Django, tareas en segundo plano, scripts de operación y utilidades." },
         { "context": "Aplicaciones orientadas a objetos.", "project": "Sistemas Java y proyectos académicos", "use": "Modelado de dominio, lógica empresarial y construcción de servicios." },
         { "context": "Servicios backend con Java.", "project": "Sistemas Java", "use": "Creación de APIs, configuración de servicios y arquitectura por capas." },
         { "context": "Persistencia en aplicaciones .NET.", "project": "Aplicaciones ASP.NET Core", "use": "ORM para modelar entidades, relaciones y operaciones sobre bases de datos." },
-        { "context": "Acceso a datos de alto control.", "project": "Casa Net", "use": "Consultas SQL explícitas, mapeo liviano y repositorios eficientes." },
+        { "context": "Acceso a datos de alto control.", "project": "Proyectos .NET", "use": "Consultas SQL explícitas, mapeo liviano y repositorios eficientes." },
         { "context": "Persistencia en aplicaciones Java.", "project": "Sistemas Java", "use": "ORM para mapear entidades y gestionar operaciones de persistencia." },
         { "context": "Seguridad de APIs.", "project": "SITE (consumo de tokens Bearer) · APIs de autenticación", "use": "Emisión y validación de tokens para proteger recursos y sesiones." },
-        { "context": "Inicio de sesión e identidad externa.", "project": "Casa Net · Integración con Google", "use": "Autenticación delegada y acceso seguro mediante proveedores externos." },
-        { "context": "Comunicación en tiempo real.", "project": "Casa Net", "use": "Notificaciones instantáneas y actualización de información sin recargar." }
+        { "context": "Inicio de sesión e identidad externa.", "project": "Casa Net · Inicio de sesión con Google (django-allauth)", "use": "Autenticación delegada y acceso seguro mediante proveedores externos." },
+        { "context": "Comunicación en tiempo real.", "project": "Proyectos .NET", "use": "Notificaciones instantáneas y actualización de información sin recargar." },
+        { "context": "Plataformas web en producción.", "project": "Casa Net", "use": "Monolito modular con ORM, migraciones, panel de administración, i18n y más de 15 apps de dominio." },
+        { "context": "Integración de inteligencia artificial.", "project": "Casa Net", "use": "Traducción automática de publicaciones al inglés mediante la API de Claude." }
       ]
     },
     {
@@ -265,22 +245,25 @@
         { "context": "Interacción en el navegador.", "project": "Casa Net · CCSS · Aplicaciones administrativas", "use": "Validaciones, eventos, consumo de APIs y comportamiento dinámico." },
         { "context": "Aplicaciones frontend y componentes React con tipado estático.", "project": "Portafolio profesional y proyectos web modernos.", "use": "Tipado seguro, mantenibilidad, reducción de errores y mejor organización del código." },
         { "context": "Desarrollo de interfaces modernas basadas en componentes.", "project": "Portafolio profesional y aplicaciones frontend.", "use": "Componentes reutilizables, estado, interacción y construcción de interfaces dinámicas." },
-        { "context": "Interfaces web responsive.", "project": "Casa Net · Sistemas administrativos", "use": "Componentes, grids, modales y adaptación consistente entre dispositivos." },
-        { "context": "Flujos administrativos dinámicos.", "project": "Casa Net · Módulos CCSS", "use": "Eventos, peticiones asíncronas, tablas y manipulación controlada de interfaz." },
-        { "context": "Vistas del ecosistema ASP.NET.", "project": "Casa Net", "use": "Renderizado de interfaces MVC conectadas con ViewModels y lógica del servidor." },
-        { "context": "Aplicaciones móviles multiplataforma.", "project": "Transferencias interbancarias", "use": "Formularios, navegación, diálogos y estados asíncronos en móvil." }
+        { "context": "Interfaces web responsive.", "project": "Sistemas administrativos · Proyectos web", "use": "Componentes, grids, modales y adaptación consistente entre dispositivos." },
+        { "context": "Flujos administrativos dinámicos.", "project": "Módulos CCSS · Aplicaciones administrativas", "use": "Eventos, peticiones asíncronas, tablas y manipulación controlada de interfaz." },
+        { "context": "Vistas del ecosistema ASP.NET.", "project": "Proyecto ASP.NET Core", "use": "Renderizado de interfaces MVC conectadas con ViewModels y lógica del servidor." },
+        { "context": "Aplicaciones móviles multiplataforma.", "project": "Transferencias interbancarias", "use": "Formularios, navegación, diálogos y estados asíncronos en móvil." },
+        { "context": "Mapas interactivos.", "project": "Casa Net", "use": "Búsqueda y ubicación de propiedades sobre mapas en la web." }
       ]
     },
     {
       "id": "datos", "label": "Bases de datos", "description": "Modelado, consultas, procedimientos, caché y persistencia.",
       "skills": [
         { "context": "Persistencia en aplicaciones Microsoft.", "project": "Aplicaciones ASP.NET · Proyectos académicos", "use": "Modelado relacional, consultas y operaciones transaccionales." },
-        { "context": "Persistencia de aplicaciones web.", "project": "Casa Net · Sistemas PHP · Laravel API", "use": "Diseño relacional, consultas, reportes y soporte de flujos empresariales." },
+        { "context": "Persistencia de aplicaciones web.", "project": "Sistemas PHP · Laravel API", "use": "Diseño relacional, consultas, reportes y soporte de flujos empresariales." },
         { "context": "Datos institucionales.", "project": "SITE · Proyecto de graduación CCSS", "use": "Persistencia, relaciones y soporte de procesos administrativos." },
         { "context": "Desarrollo low-code empresarial.", "project": "SITE · Proyecto de graduación CCSS", "use": "Módulos administrativos, dashboards y flujos conectados con Oracle." },
         { "context": "Persistencia documental.", "project": "Prototipo inmobiliario Next.js + Prisma", "use": "Almacenamiento flexible de propiedades con estructuras y colecciones complejas." },
-        { "context": "Sesiones y caché distribuida.", "project": "Casa Net", "use": "Sesiones resilientes, renovación controlada y reducción de accesos repetitivos." },
-        { "context": "Lógica cercana a los datos.", "project": "SITE · Proyecto de graduación CCSS", "use": "Procedimientos, consultas y validaciones dentro del ecosistema Oracle." }
+        { "context": "Sesiones y caché distribuida.", "project": "Proyectos .NET", "use": "Sesiones resilientes, renovación controlada y reducción de accesos repetitivos." },
+        { "context": "Lógica cercana a los datos.", "project": "SITE · Proyecto de graduación CCSS", "use": "Procedimientos, consultas y validaciones dentro del ecosistema Oracle." },
+        { "context": "Base de datos principal en producción.", "project": "Casa Net", "use": "Modelo relacional de cuentas, propiedades, suscripciones y prospectos, con caché y respaldos verificados." },
+        { "context": "Datos geoespaciales.", "project": "Casa Net", "use": "Geografía completa de Costa Rica (provincias, cantones y distritos) y búsquedas por ubicación." }
       ]
     },
     {
@@ -290,7 +273,9 @@
         { "context": "Colaboración y portafolio técnico.", "project": "Casa Net · APIs · Proyectos personales", "use": "Repositorios, respaldo, revisión y presentación del trabajo." },
         { "context": "Pruebas de servicios HTTP.", "project": "APIs REST en C#, PHP y Laravel", "use": "Validación de endpoints, cuerpos, autenticación y respuestas." },
         { "context": "Documentación de APIs.", "project": "Web APIs con ASP.NET Core", "use": "Exploración, documentación y prueba de contratos REST." },
-        { "context": "Entornos reproducibles.", "project": "Prácticas y entornos de desarrollo", "use": "Contenedores para aislar dependencias y preparar despliegues consistentes." }
+        { "context": "Entornos reproducibles.", "project": "Casa Net (entorno de desarrollo) · Prácticas", "use": "Contenedores para aislar dependencias y preparar despliegues consistentes." },
+        { "context": "Operación de servidores.", "project": "Casa Net", "use": "Ubuntu con nginx, gunicorn y systemd: despliegue, servicios y respaldos automatizados." },
+        { "context": "Publicación segura.", "project": "Casa Net", "use": "Cloudflare Tunnel publica el servidor sin abrir puertos y termina TLS." }
       ]
     }
   ]
