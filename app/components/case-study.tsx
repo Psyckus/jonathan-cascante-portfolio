@@ -30,6 +30,9 @@ export function CaseStudy({ locale, projectSlug }: { locale: Locale; projectSlug
   const dictionary = getDictionary(locale);
   const project = getProjectBySlug(dictionary, projectSlug);
   const copy = dictionary.caseStudy;
+  // "SITE · Tránsito en edificios CCSS" → título corto grande + subtítulo legible.
+  const [titleMain, ...titleRest] = project.title.split(" · ");
+  const titleSub = titleRest.join(" · ");
   const nextSlug = project.slug === "casanet" ? "ccss" : project.slug === "ccss" ? "api-transferencias" : "casanet";
   return (
     <main className="case-page">
@@ -40,7 +43,7 @@ export function CaseStudy({ locale, projectSlug }: { locale: Locale; projectSlug
       <section className={`case-hero ${project.accent}`}>
         <CaseReveal className="case-hero-copy">
           <p className="project-label">{copy.case} · {project.index}</p>
-          <h1 id="main-content" tabIndex={-1}>{project.title}</h1>
+          <h1 id="main-content" tabIndex={-1}>{titleMain}{titleSub && <span className="case-subtitle">{titleSub}</span>}</h1>
           <p>{project.description}</p>
           <div className="tag-list">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div>
           <div className="case-actions">
